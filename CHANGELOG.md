@@ -1,0 +1,65 @@
+# v1.0.0 — First release
+
+**English** · [Français](#français)
+
+## Theme
+
+- Carbon gradient background with a gold glow (top right) and a red glow (bottom left)
+- Two SVG watermarks: a flight HUD with a cyan glow (top right) and the design blueprint of the bow-tie emblem (bottom left), scaled down on mobile
+- Deep red accent with gold borders on Play buttons, active tabs and checkboxes
+- Gold resume bars and player seek bar (Jellyfin 12 paints them with the primary color, now forced to gold)
+- Gold outline and glow on hovered cards
+- Header, drawer, menus, borders and tables tinted dark red
+- Login box and backdrop veil recolored (ElegantFin writes them in navy blue)
+- Transparent band under movie and show artwork (Jellyfin 12)
+- Gold scrollbars
+- Tuning variables (`--ei-*`)
+
+## HUD add-on (`ElegantIron-hud.css`)
+
+- Orbitron for titles and buttons, Outfit for body text (SIL OFL 1.1, served from `assets/fonts/`)
+- Gold section titles with a red marker
+- Red Play and submit buttons with cut corners and a gold edge
+- Cards with cut corners and a thin gold edge, brighter on hover
+- “Skip intro” button in the same cut-corner style
+- Red-to-gold progress bars and mini play buttons, on desktop and mobile
+
+## Project
+
+- Original logo: silver reactor with eight teeth, a bright cyan core and a glowing bow tie
+- Weekly ElegantFin compatibility check (GitHub Action)
+- Entry for awesome-jellyfin (`elegantiron.yaml`) with accent, gold and watermark settings
+- Screenshots on Jellyfin 12.4, desktop and mobile
+
+---
+
+# Français
+
+## Thème
+
+- Fond dégradé carbone avec une lueur dorée (en haut à droite) et une lueur rouge (en bas à gauche)
+- Deux filigranes en SVG : affichage de vol avec une lueur cyan (en haut à droite) et le plan de conception de l'emblème au nœud papillon (en bas à gauche), réduits sur mobile
+- Accent rouge profond bordé d'or sur les boutons Lecture, les onglets actifs et les cases à cocher
+- Barres de reprise et barre de lecture dorées (Jellyfin 12 les peint avec la couleur primaire, l'or est maintenant forcé)
+- Contour et lueur dorés au survol des cartes
+- En-tête, menu latéral, menus, bordures et tableaux teintés rouge sombre
+- Cadre de connexion et voile de l'image de fond recolorés (ElegantFin les écrit en bleu nuit)
+- Bande transparente sous l'image des films et séries (Jellyfin 12)
+- Barres de défilement dorées
+- Variables de personnalisation (`--ei-*`)
+
+## Extension HUD (`ElegantIron-hud.css`)
+
+- Orbitron pour les titres et les boutons, Outfit pour le texte (SIL OFL 1.1, servies depuis `assets/fonts/`)
+- Titres de sections dorés avec un repère rouge
+- Boutons Lecture et de validation rouges à coins coupés, bordés d'or
+- Cartes à coins coupés avec un fin liseré or, plus vif au survol
+- Bouton « Passer l'intro » dans le même style à coins coupés
+- Barres de progression et mini boutons lecture du rouge vers l'or, sur ordinateur et mobile
+
+## Projet
+
+- Logo original : réacteur argent à huit dents, cœur cyan lumineux et nœud papillon brillant
+- Vérification hebdomadaire de compatibilité avec ElegantFin (GitHub Action)
+- Fiche awesome-jellyfin (`elegantiron.yaml`) avec réglages d'accent, d'or et de filigranes
+- Captures sur Jellyfin 12.4, ordinateur et mobile

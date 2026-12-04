@@ -1,0 +1,166 @@
+/* ======================== ELEGANTIRON ======================== */
+/* Thème rouge & or pour ElegantFin (Jellyfin 12) - GPL-2.0 */
+/* À importer APRÈS ElegantFin et le compagnon jf12 */
+/* ================================================= */
+
+
+/* ======================== VARIABLES ======================== */
+:root {
+    /* --------------------- Palette --------------------- */
+    --ei-red: hsl(356, 78%, 44%);
+    --ei-red-rgb: 200 25 36; /* même rouge en canaux R G B, pour les transparences */
+    --ei-red-hover: hsl(356, 85%, 54%);
+    --ei-red-dark: hsl(356, 70%, 26%);
+    --ei-gold: hsl(42, 88%, 56%);
+    --ei-gold-rgb: 242 182 44; /* même or en canaux R G B */
+    --ei-gold-dark: hsl(38, 70%, 30%);
+    --ei-cyan-rgb: 110 224 247; /* lueur cyan au centre de l'affichage de vol */
+    --ei-carbon: #0b0909;
+    --ei-carbon-2: #1f1515;
+
+    /* --------------------- Fonds --------------------- */
+    --darkerGradientPoint: var(--ei-carbon);
+    --darkerGradientPointAlpha: rgba(11, 9, 9, 0.85);
+    --lighterGradientPoint: var(--ei-carbon-2);
+    --lighterGradientPointAlpha: rgba(31, 21, 21, 0.85);
+    --gradientPointAlpha: rgba(31, 21, 21, 0.3);
+    --headerColor: rgba(22, 14, 14, 0.8);
+    --drawerColor: rgba(22, 14, 14, 0.92);
+    --tableBodyColor: #1a1212;
+    --headerColorGradient: linear-gradient(180deg, rgba(16, 11, 11, 0.95) 30%, 55%, transparent 90%);
+    --headerColorGradientAlt: linear-gradient(180deg, rgba(16, 11, 11, 1), 70%, transparent);
+
+    /* --------------------- Affichage de vol (haut droite), plan de conception de l'emblème (bas gauche) et lueurs or, rouge et cyan --------------------- */
+    --ei-hud: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' xmlns:xlink='http://www.w3.org/1999/xlink' viewBox='0 0 600 600'%3E%3Cdefs%3E%3CradialGradient id='f' cx='1' cy='0' r='1.45'%3E%3Cstop offset='0' stop-color='white'/%3E%3Cstop offset='.65' stop-color='white' stop-opacity='.85'/%3E%3Cstop offset='1' stop-color='white' stop-opacity='0'/%3E%3C/radialGradient%3E%3Cmask id='m'%3E%3Crect width='600' height='600' fill='url(%23f)'/%3E%3C/mask%3E%3Cg id='g'%3E%3Cpath d='M140 60H540' stroke-width='1.2'/%3E%3Cpath d='M140 60V48M160 60V54M180 60V54M200 60V54M220 60V54M240 60V48M260 60V54M280 60V54M300 60V54M320 60V54M340 60V48M360 60V54M380 60V54M400 60V54M420 60V54M440 60V48M460 60V54M480 60V54M500 60V54M520 60V54M540 60V48'/%3E%3Cpath d='M340 66l-7 12h14Z' fill='currentColor' stroke='none'/%3E%3Cpath d='M570 100V440' stroke-width='1.2'/%3E%3Cpath d='M570 100H556M570 120H562M570 140H562M570 160H562M570 180H562M570 200H556M570 220H562M570 240H562M570 260H562M570 280H562M570 300H556M570 320H562M570 340H562M570 360H562M570 380H562M570 400H556M570 420H562M570 440H562'/%3E%3Cpath d='M550 270l-10-10H500v20H540Z' stroke-width='1.2'/%3E%3Cpath d='M250 198V190H310M370 190H430V198'/%3E%3Cpath d='M250 238V230H310M370 230H430V238'/%3E%3Cpath d='M250 302V310H310M370 310H430V302' stroke-dasharray='8 5'/%3E%3Cpath d='M250 342V350H310M370 350H430V342' stroke-dasharray='8 5'/%3E%3Cpath d='M190 270H300M380 270H490' stroke-width='1.4'/%3E%3Ccircle cx='340' cy='270' r='8' stroke-width='1.4'/%3E%3Cpath d='M332 270H318M348 270H362M340 262V252' stroke-width='1.4'/%3E%3Cpath d='M180 140V120H200M500 140V120H480M180 420V440H200M500 420V440H480' stroke-width='1.4'/%3E%3C/g%3E%3C/defs%3E%3Cg fill='none' mask='url(%23m)'%3E%3Cuse xlink:href='%23g' stroke='black' color='black' opacity='.7' transform='translate(1.2 1.2)'/%3E%3Cuse xlink:href='%23g' stroke='%23cdeffa' color='%23cdeffa' opacity='.26'/%3E%3C/g%3E%3C/svg%3E");
+    --ei-blueprint: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' xmlns:xlink='http://www.w3.org/1999/xlink' viewBox='0 0 600 600'%3E%3Cdefs%3E%3CradialGradient id='f' cx='0' cy='1' r='1.25'%3E%3Cstop offset='0' stop-color='white'/%3E%3Cstop offset='.65' stop-color='white' stop-opacity='.85'/%3E%3Cstop offset='1' stop-color='white' stop-opacity='0'/%3E%3C/radialGradient%3E%3Cmask id='m'%3E%3Crect width='600' height='600' fill='url(%23f)'/%3E%3C/mask%3E%3Cg id='g'%3E%3Cpath d='M20 0V600M0 20H600M40 0V600M0 40H600M60 0V600M0 60H600M80 0V600M0 80H600M120 0V600M0 120H600M140 0V600M0 140H600M160 0V600M0 160H600M180 0V600M0 180H600M220 0V600M0 220H600M240 0V600M0 240H600M260 0V600M0 260H600M280 0V600M0 280H600M320 0V600M0 320H600M340 0V600M0 340H600M360 0V600M0 360H600M380 0V600M0 380H600M420 0V600M0 420H600M440 0V600M0 440H600M460 0V600M0 460H600M480 0V600M0 480H600M520 0V600M0 520H600M540 0V600M0 540H600M560 0V600M0 560H600M580 0V600M0 580H600' stroke-width='.5' stroke-opacity='.5'/%3E%3Cpath d='M100 0V600M0 100H600M200 0V600M0 200H600M300 0V600M0 300H600M400 0V600M0 400H600M500 0V600M0 500H600' stroke-width='.9' stroke-opacity='.8'/%3E%3Ccircle cx='240' cy='360' r='174' stroke-width='2'/%3E%3Ccircle cx='240' cy='360' r='152' stroke-width='1'/%3E%3Ccircle cx='240' cy='360' r='115' stroke-width='1.5'/%3E%3Ccircle cx='240' cy='360' r='87' stroke-width='1.8'/%3E%3Ccircle cx='240' cy='360' r='80' stroke-width='1'/%3E%3Cpath d='M52 360H428M240 172V548' stroke-width='.8' stroke-dasharray='10 4 2 4'/%3E%3Cpath d='M240 186V208' stroke-width='1.5' transform='rotate(22.5 240 360)'/%3E%3Cpath d='M240 186V208' stroke-width='1.5' transform='rotate(67.5 240 360)'/%3E%3Cpath d='M240 186V208' stroke-width='1.5' transform='rotate(112.5 240 360)'/%3E%3Cpath d='M240 186V208' stroke-width='1.5' transform='rotate(157.5 240 360)'/%3E%3Cpath d='M240 186V208' stroke-width='1.5' transform='rotate(202.5 240 360)'/%3E%3Cpath d='M240 186V208' stroke-width='1.5' transform='rotate(247.5 240 360)'/%3E%3Cpath d='M240 186V208' stroke-width='1.5' transform='rotate(292.5 240 360)'/%3E%3Cpath d='M240 186V208' stroke-width='1.5' transform='rotate(337.5 240 360)'/%3E%3Cpath d='M222.6 222.2H257.4V241.7L251.1 266H228.9L222.6 241.7Z' stroke-width='1.5' transform='rotate(0 240 360)'/%3E%3Cpath d='M222.6 222.2H257.4V241.7L251.1 266H228.9L222.6 241.7Z' stroke-width='1.5' transform='rotate(45 240 360)'/%3E%3Cpath d='M222.6 222.2H257.4V241.7L251.1 266H228.9L222.6 241.7Z' stroke-width='1.5' transform='rotate(90 240 360)'/%3E%3Cpath d='M222.6 222.2H257.4V241.7L251.1 266H228.9L222.6 241.7Z' stroke-width='1.5' transform='rotate(135 240 360)'/%3E%3Cpath d='M222.6 222.2H257.4V241.7L251.1 266H228.9L222.6 241.7Z' stroke-width='1.5' transform='rotate(180 240 360)'/%3E%3Cpath d='M222.6 222.2H257.4V241.7L251.1 266H228.9L222.6 241.7Z' stroke-width='1.5' transform='rotate(225 240 360)'/%3E%3Cpath d='M222.6 222.2H257.4V241.7L251.1 266H228.9L222.6 241.7Z' stroke-width='1.5' transform='rotate(270 240 360)'/%3E%3Cpath d='M222.6 222.2H257.4V241.7L251.1 266H228.9L222.6 241.7Z' stroke-width='1.5' transform='rotate(315 240 360)'/%3E%3Cg transform='translate(240 360) scale(.557) translate(-503.2 -515.8)' stroke-width='2.7'%3E%3Cpath d='M539.6 510.7C539.2 509.2 538.6 508.4 539.7 507.0C542.3 503.5 556.4 495.5 560.9 492.7C570.3 486.8 579.8 480.8 589.6 475.5C595.8 472.2 603.8 467.0 610.5 465.4C612.9 464.8 614.8 465.2 616.1 467.5C621.0 476.0 618.4 512.6 616.8 523.1C615.5 531.0 609.8 563.6 602.0 565.9C596.7 567.6 572.5 549.9 567.0 546.1C560.6 541.6 543.8 531.1 539.7 525.5C538.6 524.0 539.1 522.8 539.4 521.2C545.6 517.6 562.0 518.7 565.9 515.5C559.8 512.0 546.6 514.2 539.6 510.7Z'/%3E%3Cpath d='M440.0 516.0C447.7 518.7 458.5 517.5 466.3 521.0C466.8 522.6 467.4 523.5 466.3 525.2C463.7 529.2 447.7 539.8 443.1 543.0C437.2 547.1 409.2 568.1 403.4 565.9C393.1 561.9 387.8 513.5 387.4 502.8C387.2 495.4 386.5 473.6 389.9 467.6C391.3 465.1 393.4 465.0 396.0 465.6C409.2 469.2 427.8 481.9 439.6 489.3C446.9 493.8 459.9 500.8 465.7 506.6C467.3 508.2 466.8 508.7 466.4 510.6C460.8 513.5 442.8 512.8 440.0 516.0Z'/%3E%3Cpath d='M479.7 532.3C476.3 527.9 477.1 521.9 477.1 516.6C477.0 510.3 476.0 502.5 480.5 497.4C485.8 491.6 497.5 493.4 504.7 493.3C509.1 493.3 516.9 492.7 520.9 494.2C522.7 494.9 524.6 496.7 525.8 498.4C529.1 502.9 528.3 508.8 528.4 514.1C528.4 520.1 529.4 528.6 525.1 533.4C523.6 535.1 521.9 536.2 519.7 536.7C514.4 537.9 490.1 538.1 485.2 536.5C483.0 535.8 481.1 534.2 479.7 532.3Z'/%3E%3C/g%3E%3Cpath d='M66 360V574M414 360V574M66 564H414' stroke-width='.8' stroke-dasharray='2 3'/%3E%3Cpath d='M66 564l12-5v10ZM414 564l-12-5v10Z' fill='currentColor' stroke='none'/%3E%3C/g%3E%3C/defs%3E%3Cg fill='none' mask='url(%23m)'%3E%3Cuse xlink:href='%23g' stroke='black' color='black' opacity='.7' transform='translate(1.2 1.2)'/%3E%3Cuse xlink:href='%23g' stroke='%23ffe2b0' color='%23ffe2b0' opacity='.26'/%3E%3C/g%3E%3C/svg%3E");
+    --backgroundGradient:
+        var(--ei-hud) right 1rem top 4rem / 40rem no-repeat,
+        var(--ei-blueprint) left 0 bottom 0 / 42rem no-repeat,
+        radial-gradient(circle at calc(100% - 18.3rem) 22rem, rgb(var(--ei-cyan-rgb) / 0.08), transparent 12rem),
+        radial-gradient(ellipse at 100% 0%, rgb(var(--ei-gold-rgb) / 0.16), transparent 55%),
+        radial-gradient(ellipse at 0% 100%, rgb(var(--ei-red-rgb) / 0.26), transparent 60%),
+        linear-gradient(0deg, var(--darkerGradientPoint) 35%, var(--lighterGradientPoint));
+    --cardBackgroundGradient: linear-gradient(0deg, var(--ei-carbon), 25%, hsl(356, 40%, 14%));
+
+    /* --------------------- Bordures et sélecteurs --------------------- */
+    --borderColor: hsl(0, 18%, 24%);
+    --darkerBorderColor: hsl(0, 18%, 16%);
+    --lighterBorderColor: hsla(42, 60%, 90%, 0.16);
+    --selectorBackgroundColor: hsl(0, 20%, 18%);
+    --selectorBackgroundColorAlpha: hsla(0, 20%, 18%, 0.5);
+
+    /* --------------------- Texte --------------------- */
+    --textColor: rgb(240, 234, 226);
+    --dimTextColor: rgb(185, 170, 160);
+
+    /* --------------------- Accent --------------------- */
+    --accentColor: var(--ei-red);
+    --accentHoverColor: var(--ei-red-hover);
+    --semiTransparentAccentColor: rgb(var(--ei-red-rgb) / 0.2);
+
+    /* --------------------- Boutons --------------------- */
+    --btnPlayColor: var(--ei-red);
+    --btnPlayBorderColor: var(--ei-gold);
+    --btnMiniPlayColor: var(--ei-red);
+    --btnMiniPlayBorderColor: var(--ei-gold);
+    --btnSubmitColor: var(--ei-red-dark);
+    --btnSubmitBorderColor: var(--ei-red);
+    --btnDeleteColor: hsl(0, 70%, 30%);
+    --btnDeleteBorderColor: hsl(0, 70%, 55%);
+    --checkboxCheckedBgColor: var(--ei-red);
+    --highlightOutlineColor: var(--ei-gold);
+
+    /* --------------------- Cartes et progression --------------------- */
+    --cardHoverBorderColor: var(--ei-gold);
+    --cardResumeProgressColor: var(--ei-gold);
+    --osdSeekBarPlayedColor: var(--ei-gold);
+    --osdSeekBarThumbColor: #fff;
+    --cardShadow: 0 2px 10px 0 hsla(0, 60%, 3%, 0.6);
+
+    /* --------------------- Texte sur fond rouge et survols --------------------- */
+    --zeroContrastColor: #fff;
+    --hoverBackgroundColor: var(--ei-red);
+    --hoverTabBackgroundColor: var(--ei-red);
+}
+/* --------------------- Écrans étroits : affichage de vol et plan réduits pour ne pas couvrir toute la page --------------------- */
+@media (max-width: 600px) {
+    :root {
+        --backgroundGradient:
+            var(--ei-hud) right 0.5rem top 3rem / 20rem no-repeat,
+            var(--ei-blueprint) left 0 bottom 0 / 22rem no-repeat,
+            radial-gradient(circle at calc(100% - 9.2rem) 12rem, rgb(var(--ei-cyan-rgb) / 0.08), transparent 6rem),
+            radial-gradient(ellipse at 100% 0%, rgb(var(--ei-gold-rgb) / 0.16), transparent 55%),
+            radial-gradient(ellipse at 0% 100%, rgb(var(--ei-red-rgb) / 0.26), transparent 60%),
+            linear-gradient(0deg, var(--darkerGradientPoint) 35%, var(--lighterGradientPoint));
+    }
+}
+/* ================================================= */
+
+
+/* ======================== JELLYFIN 12 (AFFICHAGE MODERNE) ======================== */
+/* --------------------- Couleurs écrites en dur par le compagnon jf12 --------------------- */
+:root,
+:root[data-theme]:not([data-theme="light"]) {
+    --jf-palette-background-defaultChannel: 11 9 9;
+    --jf-palette-background-paperChannel: 48 32 32;
+    --jf-palette-text-primaryChannel: 240 234 226;
+    --jf-palette-text-secondaryChannel: 185 170 160;
+    --jf-palette-primary-mainChannel: var(--ei-red-rgb);
+    --jf-palette-secondary-mainChannel: var(--ei-gold-rgb);
+}
+/* ================================================= */
+
+
+/* ======================== COULEURS ÉCRITES EN DUR PAR ELEGANTFIN ======================== */
+/* --------------------- Cadre de la page de connexion (bleu nuit d'origine) --------------------- */
+#loginPage .padded-left.padded-right.padded-bottom-page {
+    background: rgba(22, 14, 14, 0.7);
+    border: 1px solid rgb(var(--ei-gold-rgb) / 0.15);
+}
+
+/* --------------------- Voile sur l'image de fond des films et séries (bleu nuit d'origine) --------------------- */
+.backgroundContainer.withBackdrop {
+    background: linear-gradient(0deg, var(--darkerGradientPoint), 45%, rgba(11, 9, 9, 0.25));
+}
+
+.layout-tv .backgroundContainer.withBackdrop {
+    background: linear-gradient(0deg, var(--darkerGradientPoint), 45%, rgba(11, 9, 9, 0.95));
+}
+/* ================================================= */
+
+
+/* ======================== EFFETS ======================== */
+/* --------------------- Contour or et lueur au survol des cartes (desktop) --------------------- */
+@media (hover: hover) {
+    .card:hover .cardBox .cardScalable,
+    .card:focus .cardBox .cardScalable {
+        box-shadow: 0 0 0 2px var(--ei-gold), 0 6px 22px rgb(var(--ei-gold-rgb) / 0.3);
+    }
+}
+
+/* --------------------- Bande transparente sous l'image d'un film, comme prévu par ElegantFin --------------------- */
+.layout-desktop .detailRibbon,
+.layout-tv .detailRibbon {
+    background: transparent;
+}
+
+/* --------------------- Barres de reprise en or (Jellyfin 12 les peint avec la couleur primaire, donc en rouge) --------------------- */
+.itemProgressBar .itemProgressBarForeground {
+    background-color: var(--cardResumeProgressColor);
+}
+
+/* --------------------- Bouton « Passer l'intro » en rouge --------------------- */
+.skip-button {
+    background-color: var(--ei-red);
+}
+
+/* --------------------- Barres de défilement assorties --------------------- */
+::-webkit-scrollbar-thumb {
+    background: var(--ei-gold-dark);
+    border-radius: 8px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+    background: var(--ei-gold);
+}
+/* ================================================= */

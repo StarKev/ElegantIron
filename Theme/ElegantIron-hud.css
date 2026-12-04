@@ -1,0 +1,323 @@
+/* ======================== ELEGANTIRON HUD ======================== */
+/* Module optionnel : police Outfit, titres et boutons façon interface HUD, coins coupés et lueurs dorées */
+/* À importer APRÈS ElegantIron-latest.css */
+/* ================================================= */
+
+
+/* ======================== POLICES ======================== */
+/* --------------------- Orbitron (titres et boutons) --------------------- */
+@font-face {
+    font-family: "Orbitron";
+    src: url("../assets/fonts/orbitron.woff2") format("woff2");
+    font-weight: 400 900;
+    font-display: swap;
+}
+
+/* --------------------- Outfit (texte courant) --------------------- */
+@font-face {
+    font-family: "Outfit";
+    src: url("../assets/fonts/outfit.woff2") format("woff2");
+    font-weight: 100 900;
+    font-display: swap;
+}
+/* ================================================= */
+
+
+/* ======================== VARIABLES ======================== */
+:root {
+    font-family: "Outfit", ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+    --ei-tech: "Orbitron", "Eurostile", "Arial Black", sans-serif;
+    --ei-glow: 0 0 10px rgb(var(--ei-gold-rgb) / 0.45);
+    --ei-cut: polygon(10px 0, 100% 0, 100% calc(100% - 10px), calc(100% - 10px) 100%, 0 100%, 0 10px); /* coins haut gauche et bas droite coupés */
+    --ei-cut-card: polygon(16px 0, 100% 0, 100% calc(100% - 16px), calc(100% - 16px) 100%, 0 100%, 0 16px); /* même forme, en plus grand, pour les cartes */
+}
+
+body,
+button,
+input,
+select,
+textarea,
+.MuiTypography-root,
+.MuiButton-root {
+    font-family: inherit;
+}
+/* ================================================= */
+
+
+/* ======================== TITRES ======================== */
+/* --------------------- Titres de sections (Continuer, Ajoutés récemment...) : or, avec un repère vertical --------------------- */
+.sectionTitle {
+    font-family: var(--ei-tech);
+    font-weight: 700;
+    font-size: 1.35rem;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--ei-gold);
+    text-shadow: var(--ei-glow);
+    overflow: visible; /* Jellyfin coupe le titre, ce qui tronquait la lueur */
+}
+
+.sectionTitle::before {
+    content: "";
+    display: inline-block;
+    width: 4px;
+    height: 0.9em;
+    margin-right: 0.6em;
+    vertical-align: -0.05em;
+    background: var(--ei-red);
+    box-shadow: 0 0 8px rgb(var(--ei-red-rgb) / 0.8);
+}
+
+/* --------------------- Titre d'un film ou d'une série (quand il n'y a pas de logo) --------------------- */
+.itemName {
+    font-family: var(--ei-tech);
+    font-weight: 700;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    text-shadow: var(--ei-glow);
+}
+
+/* --------------------- Grand titre des fiches (série d'un épisode, film sans logo) : ElegantFin le met en fin --------------------- */
+.nameContainer > h1.parentName,
+.nameContainer > h1.parentName a,
+.nameContainer > h1.itemName,
+.nameContainer > h1.itemName a {
+    font-family: var(--ei-tech);
+    font-weight: 700;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    text-shadow: var(--ei-glow);
+}
+/* ================================================= */
+
+
+/* ======================== BOUTONS ======================== */
+/* --------------------- Lecture et valider : rouge, coins coupés, liseré or --------------------- */
+.btnPlay.detailButton,
+.button-submit {
+    background: linear-gradient(135deg, var(--ei-red-hover), var(--ei-red) 60%, var(--ei-red-dark));
+    border: 0;
+    border-radius: 0;
+    clip-path: var(--ei-cut);
+    box-shadow: inset 0 0 0 2px var(--ei-gold);
+    color: #fff;
+}
+
+/* --------------------- Boutons secondaires (Programmes, Guide...) : sombres, liseré or discret --------------------- */
+.raised.emby-button:not(.button-submit) {
+    background-color: rgb(var(--ei-gold-rgb) / 0.08);
+    border: 1px solid rgb(var(--ei-gold-rgb) / 0.35);
+    border-radius: 0;
+    clip-path: var(--ei-cut);
+    color: #fff;
+}
+
+/* --------------------- « Passer l'intro / le générique » : même forme que le bouton lecture --------------------- */
+.skip-button {
+    border-radius: 0;
+    clip-path: var(--ei-cut);
+    box-shadow: inset 0 0 0 2px var(--ei-gold);
+    font-family: var(--ei-tech);
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+}
+
+.skip-button:hover {
+    background-color: var(--ei-red-hover);
+}
+
+/* --------------------- L'icône du bouton est un mot changé en pictogramme : ni majuscules ni espacement --------------------- */
+.skip-button .material-icons {
+    text-transform: none;
+    letter-spacing: normal;
+}
+
+/* --------------------- Police et transitions communes --------------------- */
+.btnPlay.detailButton,
+.button-submit,
+.raised.emby-button {
+    font-family: var(--ei-tech);
+    font-weight: 600;
+    font-size: 0.95rem;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    transition: filter 0.15s, background-color 0.15s;
+}
+
+.btnPlay.detailButton:hover,
+.button-submit:hover {
+    filter: brightness(1.15) drop-shadow(0 0 8px rgb(var(--ei-gold-rgb) / 0.5));
+}
+
+.raised.emby-button:not(.button-submit):hover {
+    background-color: rgb(var(--ei-gold-rgb) / 0.22);
+}
+
+.btnPlay > .detailButton-content,
+.btnPlay .detailButton-icon-text {
+    font-family: var(--ei-tech);
+}
+
+/* --------------------- Barre du haut : Lire tout, onglets --------------------- */
+.MuiAppBar-root .MuiButton-root {
+    font-family: var(--ei-tech);
+    font-weight: 600;
+    font-size: 0.85rem;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+}
+
+/* --------------------- Onglets (Favoris, Films, Séries...) : texte nu, soulignement or au survol, onglet actif rouge --------------------- */
+.MuiAppBar-root a.MuiButton-colorInherit {
+    background: transparent !important;
+    box-shadow: inset 0 -2px 0 transparent !important;
+    border-radius: 0 !important; /* le compagnon jf12 arrondit les onglets en !important */
+    color: #e6d8c8;
+    transition: box-shadow 0.15s, color 0.15s;
+}
+
+.MuiAppBar-root a.MuiButton-colorInherit:hover,
+.MuiAppBar-root a.MuiButton-colorInherit:focus-visible {
+    box-shadow: inset 0 -2px 0 var(--ei-gold) !important;
+    color: var(--ei-gold);
+}
+
+.MuiAppBar-root a.MuiButton-colorPrimary {
+    background: var(--ei-red);
+    border-radius: 0 !important; /* le compagnon jf12 arrondit les onglets en !important */
+    clip-path: var(--ei-cut);
+    box-shadow: inset 0 -2px 0 var(--ei-gold);
+    color: #fff;
+}
+
+/* --------------------- Plugin Media Bar : Lecture rouge à coins coupés, Infos et Favori sombres --------------------- */
+.button-container .play-button {
+    border-radius: 0 !important;
+    clip-path: var(--ei-cut);
+    box-shadow: inset 0 0 0 2px var(--ei-gold) !important;
+    font-family: var(--ei-tech);
+    font-weight: 600;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+}
+
+/* --------------------- L'icône de lecture est un mot (play_arrow) changé en pictogramme : ni majuscules ni espacement --------------------- */
+.button-container .play-button::before {
+    text-transform: none;
+    letter-spacing: normal;
+}
+
+.button-container .detail-button,
+.button-container .favorite-button {
+    background: rgb(var(--ei-gold-rgb) / 0.08) !important;
+    border: 1px solid rgb(var(--ei-gold-rgb) / 0.35) !important;
+    color: #fff;
+}
+
+.button-container .detail-button:hover,
+.button-container .favorite-button:hover {
+    background: rgb(var(--ei-gold-rgb) / 0.22) !important;
+}
+
+/* --------------------- Boutons ronds secondaires (revoir, favori...) --------------------- */
+.detailButton:not(.btnPlay) {
+    background: rgb(var(--ei-gold-rgb) / 0.08);
+    border: 1px solid rgb(var(--ei-gold-rgb) / 0.3);
+}
+/* ================================================= */
+
+
+/* ======================== CARTES ET CONTINUER ======================== */
+/* --------------------- Cartes : coins haut gauche et bas droite coupés en permanence, comme les boutons (portraits de personnes exclus) --------------------- */
+.card:not([data-type="Person"]) .cardBox:not(.visualCardBox) .cardScalable {
+    border: 0 !important; /* ElegantFin pose sa propre bordure en !important : elle doublait le liseré et décalait les biseaux */
+    border-radius: 0;
+    box-shadow: none;
+    clip-path: var(--ei-cut-card);
+}
+
+.card:not([data-type="Person"]) .cardBox:not(.visualCardBox) .cardScalable > * {
+    border-radius: 0;
+}
+
+/* --------------------- Liseré complet avec les deux biseaux : or discret au repos --------------------- */
+.card:not([data-type="Person"]) .cardBox:not(.visualCardBox) .cardScalable::after {
+    --ei-frame: rgb(var(--ei-gold-rgb) / 0.3);
+    content: "";
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    border: 1px solid var(--ei-frame);
+    background:
+        linear-gradient(135deg, transparent 50%, var(--ei-frame) 50% calc(50% + 1px), transparent 0) top left / 16px 16px,
+        linear-gradient(315deg, transparent 50%, var(--ei-frame) 50% calc(50% + 1px), transparent 0) bottom right / 16px 16px;
+    background-origin: border-box;
+    background-repeat: no-repeat;
+}
+
+/* --------------------- Carte sélectionnée : liseré or vif, plus épais, avec une lueur intérieure --------------------- */
+@media (hover: hover) {
+    .card:not([data-type="Person"]):hover .cardBox:not(.visualCardBox) .cardScalable::after,
+    .card:not([data-type="Person"]):focus .cardBox:not(.visualCardBox) .cardScalable::after {
+        --ei-frame: var(--ei-gold);
+        border-width: 2px;
+        background:
+            linear-gradient(135deg, transparent 50%, var(--ei-frame) 50% calc(50% + 2px), transparent 0) top left / 16px 16px,
+            linear-gradient(315deg, transparent 50%, var(--ei-frame) 50% calc(50% + 2px), transparent 0) bottom right / 16px 16px;
+        background-origin: border-box;
+        background-repeat: no-repeat;
+        box-shadow: inset 0 0 14px rgb(var(--ei-gold-rgb) / 0.4);
+    }
+}
+
+/* --------------------- Titres sous les affiches en Orbitron --------------------- */
+.portraitCard .cardText-first,
+.overflowPortraitCard .cardText-first,
+.portraitCard .cardText-first a,
+.overflowPortraitCard .cardText-first a {
+    font-family: var(--ei-tech);
+    font-weight: 500;
+    font-size: 0.8rem;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+}
+
+/* --------------------- Barre de progression : dégradé rouge vers or, avec lueur --------------------- */
+.itemProgressBar .itemProgressBarForeground {
+    background: linear-gradient(90deg, var(--ei-red), var(--ei-gold));
+    box-shadow: 0 0 6px rgb(var(--ei-gold-rgb) / 0.6);
+    opacity: 1;
+}
+
+/* --------------------- Mini bouton lecture : dégradé rouge vers or, plus vif au survol --------------------- */
+.cardOverlayFab-primary {
+    background: linear-gradient(135deg, var(--ei-red), var(--ei-gold));
+    border: 0 !important;
+    box-shadow: none;
+    transition: transform 0.15s, filter 0.15s;
+}
+
+.cardOverlayFab-primary:hover {
+    filter: brightness(1.15);
+    transform: scale(1.08);
+}
+
+/* --------------------- Même bouton sur mobile (ElegantFin impose sa couleur en !important, le dégradé passe en image de fond) --------------------- */
+.layout-mobile .cardOverlayButton-br:not([data-action=menu]) > .cardOverlayButtonIcon {
+    background-image: linear-gradient(135deg, var(--ei-red), var(--ei-gold));
+    border-color: transparent;
+}
+/* ================================================= */
+
+
+/* ======================== PAGE DE CONNEXION ======================== */
+/* --------------------- Titre « Se connecter » en Orbitron doré --------------------- */
+#loginPage h1 {
+    font-family: var(--ei-tech);
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--ei-gold);
+    text-shadow: var(--ei-glow);
+}
+/* ================================================= */
