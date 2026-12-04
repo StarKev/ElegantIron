@@ -2,9 +2,10 @@
 # ======================== CONFIGURATION ========================
 set -euo pipefail
 
+# Lus directement sur GitHub : jsDelivr refuse parfois (403) les serveurs de GitHub Actions
 UPSTREAM_URLS=(
-    "https://cdn.jsdelivr.net/gh/lscambo13/ElegantFin@main/Theme/ElegantFin-jellyfin-theme-build-latest-minified.css"
-    "https://cdn.jsdelivr.net/gh/mihaif7/elegantfin-jf12@main/Theme/ElegantFin-jf12-modern-latest.css"
+    "https://raw.githubusercontent.com/lscambo13/ElegantFin/main/Theme/ElegantFin-jellyfin-theme-build-latest-minified.css"
+    "https://raw.githubusercontent.com/mihaif7/elegantfin-jf12/main/Theme/ElegantFin-jf12-modern-latest.css"
 )
 # Classes d'ElegantFin / jf12 sur lesquelles le thème et l'extension HUD s'appuient
 UPSTREAM_CLASSES=(
