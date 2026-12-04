@@ -24,7 +24,11 @@ fetch_upstream() {
         cat "${UPSTREAM_FILES[@]}"
     else
         for url in "${UPSTREAM_URLS[@]}"; do
-            curl -fsSL --retry 3 "$url" || return 1 # sans ça, un échec passerait inaperçu dans la boucle
+            # --retry-all-errors : une coupure passagère du CDN ne doit pas faire échouer le contrôle
+            if ! curl -fsSL --retry 5 --retry-delay 5 --retry-all-errors "$url"; then
+                echo "Téléchargement impossible : $url" >&2
+                return 1 # sans ça, un échec passerait inaperçu dans la boucle
+            fi
             echo
         done
     fi

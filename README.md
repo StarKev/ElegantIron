@@ -16,7 +16,7 @@
 [![jsDelivr](https://img.shields.io/jsdelivr/gh/hm/StarKev/ElegantIron?label=jsDelivr%20hits&color=C81924)](https://www.jsdelivr.com/package/gh/StarKev/ElegantIron)
 [![License](https://img.shields.io/badge/license-GPL--2.0-lightgrey.svg)](./LICENSE)
 
-[**Install**](#installation--usage) · [**Features**](#features) · [**Documentation**](#documentation) · [**Changelog**](./CHANGELOG.md)
+[**Install**](#installation--usage) · [**Features**](#features) · [**Colors**](#colors) · [**Documentation**](#documentation) · [**Changelog**](./CHANGELOG.md)
 
 </div>
 
@@ -47,6 +47,21 @@ It does not fork or replace ElegantFin: it only overrides its color variables. L
 | 7 | HUD add-on | Orbitron titles, Outfit text, cut-corner buttons and cards, bright gold frame on hover |
 | 8 | Easy tuning | A few `--ei-*` variables recolor the whole theme |
 | 9 | Lightweight | ~170 lines, no images to download, no JavaScript |
+
+## Colors
+
+| Preview | Color | Hex | Variable | Used for |
+|:---:|---|---|---|---|
+| <img src="./assets/colors/red.svg" alt="Red" width="96"> | Red | `#c81924` | `--ei-red` | Main accent: Play buttons, active tabs |
+| <img src="./assets/colors/red-hover.svg" alt="Red hover" width="96"> | Red hover | `#ed2633` | `--ei-red-hover` | Accent on hover |
+| <img src="./assets/colors/red-dark.svg" alt="Dark red" width="96"> | Dark red | `#71141a` | `--ei-red-dark` | Submit buttons |
+| <img src="./assets/colors/gold.svg" alt="Gold" width="96"> | Gold | `#f2b62c` | `--ei-gold` | Borders, progress bars, card glow |
+| <img src="./assets/colors/gold-dark.svg" alt="Dark gold" width="96"> | Dark gold | `#825b17` | `--ei-gold-dark` | Scrollbars |
+| <img src="./assets/colors/cyan.svg" alt="Cyan" width="96"> | Cyan | `#6ee0f7` | `--ei-cyan-rgb` | Glow of the flight HUD |
+| <img src="./assets/colors/carbon.svg" alt="Carbon" width="96"> | Carbon | `#0b0909` | `--ei-carbon` | Darkest background point |
+| <img src="./assets/colors/carbon-2.svg" alt="Light carbon" width="96"> | Light carbon | `#1f1515` | `--ei-carbon-2` | Lightest background point |
+
+To change these colors, see [tuning](./docs/INSTALL.md#tuning).
 
 ## Preview
 

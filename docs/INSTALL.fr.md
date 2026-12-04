@@ -183,6 +183,7 @@ ElegantIron/
 │   └── workflows/
 │       └── elegantfin-watch.yml   # vérification hebdomadaire avec ElegantFin
 ├── assets/
+│   ├── colors/                    # pastilles de couleur du README
 │   ├── fonts/                     # Orbitron et Outfit (extension HUD)
 │   ├── logo.png
 │   ├── logo.svg                   # source du logo

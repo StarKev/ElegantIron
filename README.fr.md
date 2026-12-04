@@ -16,7 +16,7 @@
 [![jsDelivr](https://img.shields.io/jsdelivr/gh/hm/StarKev/ElegantIron?label=jsDelivr%20hits&color=C81924)](https://www.jsdelivr.com/package/gh/StarKev/ElegantIron)
 [![Licence](https://img.shields.io/badge/licence-GPL--2.0-lightgrey.svg)](./LICENSE)
 
-[**Installer**](#installation--utilisation) · [**Fonctionnalités**](#fonctionnalités) · [**Documentation**](#documentation) · [**Changelog**](./CHANGELOG.md)
+[**Installer**](#installation--utilisation) · [**Fonctionnalités**](#fonctionnalités) · [**Couleurs**](#couleurs) · [**Documentation**](#documentation) · [**Changelog**](./CHANGELOG.md)
 
 </div>
 
@@ -47,6 +47,21 @@ Il ne copie ni ne remplace ElegantFin : il redéfinit seulement ses variables de
 | 7 | Extension HUD | Titres en Orbitron, texte en Outfit, boutons et cartes à coins coupés, liseré or vif au survol |
 | 8 | Personnalisation | Quelques variables `--ei-*` recolorent tout le thème |
 | 9 | Léger | ~170 lignes, aucune image à télécharger, aucun JavaScript |
+
+## Couleurs
+
+| Aperçu | Couleur | Code | Variable | Utilisation |
+|:---:|---|---|---|---|
+| <img src="./assets/colors/red.svg" alt="Rouge" width="96"> | Rouge | `#c81924` | `--ei-red` | Accent principal : boutons Lecture, onglets actifs |
+| <img src="./assets/colors/red-hover.svg" alt="Rouge survol" width="96"> | Rouge survol | `#ed2633` | `--ei-red-hover` | Accent au survol |
+| <img src="./assets/colors/red-dark.svg" alt="Rouge sombre" width="96"> | Rouge sombre | `#71141a` | `--ei-red-dark` | Boutons de validation |
+| <img src="./assets/colors/gold.svg" alt="Or" width="96"> | Or | `#f2b62c` | `--ei-gold` | Bordures, barres de progression, lueur des cartes |
+| <img src="./assets/colors/gold-dark.svg" alt="Or sombre" width="96"> | Or sombre | `#825b17` | `--ei-gold-dark` | Barres de défilement |
+| <img src="./assets/colors/cyan.svg" alt="Cyan" width="96"> | Cyan | `#6ee0f7` | `--ei-cyan-rgb` | Lueur de l'affichage de vol |
+| <img src="./assets/colors/carbon.svg" alt="Carbone" width="96"> | Carbone | `#0b0909` | `--ei-carbon` | Point le plus sombre du fond |
+| <img src="./assets/colors/carbon-2.svg" alt="Carbone clair" width="96"> | Carbone clair | `#1f1515` | `--ei-carbon-2` | Point le plus clair du fond |
+
+Pour changer ces couleurs, voyez la [personnalisation](./docs/INSTALL.fr.md#personnalisation).
 
 ## Aperçu
 
