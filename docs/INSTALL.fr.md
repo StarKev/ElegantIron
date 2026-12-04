@@ -66,6 +66,7 @@ Collez le contenu de [`ElegantIron-latest.css`](../Theme/ElegantIron-latest.css)
 - boutons Lecture rouges à coins coupés, bordés d'or
 - cartes à coins coupés avec un fin liseré or, plus vif au survol
 - bouton « Passer l'intro » dans le même style à coins coupés
+- boutons du plugin [WhisperSubs](https://github.com/GeiserX/whisper-subs), s'il est installé, dans le même style
 - barres de progression et mini boutons lecture du rouge vers l'or
 
 Les polices sont servies depuis `assets/fonts/` par des chemins relatifs : rien d'autre à installer. Les deux sont sous licence SIL OFL 1.1 et contiennent les accents français.

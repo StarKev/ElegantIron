@@ -224,6 +224,57 @@ textarea,
     background: rgb(var(--ei-gold-rgb) / 0.08);
     border: 1px solid rgb(var(--ei-gold-rgb) / 0.3);
 }
+
+/* --------------------- Plugin WhisperSubs : « Subtitles » et « Translate into… » portent un texte, donc coins coupés au lieu d'un ovale --------------------- */
+.detailButton.btnWhisperSubsDetail,
+select.btnWhisperSubsTranslate {
+    align-self: center;
+    height: 2.8rem;
+    padding: 0 1.1rem;
+    border-radius: 0 !important;
+    clip-path: var(--ei-cut);
+    border: 0;
+    box-shadow: inset 0 0 0 1px rgb(var(--ei-gold-rgb) / 0.35);
+    background-color: rgb(var(--ei-gold-rgb) / 0.08);
+    color: #fff;
+    font-family: var(--ei-tech);
+    font-size: 0.8rem;
+    font-weight: 600;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    cursor: pointer;
+}
+
+.btnWhisperSubsDetail .detailButton-content {
+    flex-direction: row;
+    align-items: center;
+    gap: 0.5rem;
+}
+
+.btnWhisperSubsDetail .detailButton-icon-text {
+    margin: 0;
+    font-family: var(--ei-tech);
+}
+
+/* L'icône est une classe Material : ni majuscules ni espacement */
+.btnWhisperSubsDetail .material-icons {
+    text-transform: none;
+    letter-spacing: normal;
+}
+
+.detailButton.btnWhisperSubsDetail:hover,
+select.btnWhisperSubsTranslate:hover {
+    background-color: rgb(var(--ei-gold-rgb) / 0.22);
+}
+
+/* La liste ouverte reste sombre et en police de texte */
+select.btnWhisperSubsTranslate option {
+    background-color: var(--ei-carbon-2);
+    color: #fff;
+    font-family: "Outfit", sans-serif;
+    text-transform: none;
+    letter-spacing: normal;
+}
 /* ================================================= */
 
 

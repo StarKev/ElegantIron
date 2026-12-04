@@ -66,6 +66,7 @@ Paste the contents of [`ElegantIron-latest.css`](../Theme/ElegantIron-latest.css
 - red Play buttons with cut corners and a gold edge
 - cards with cut corners and a thin gold edge, brighter on hover
 - the “Skip intro” button in the same cut-corner style
+- [WhisperSubs](https://github.com/GeiserX/whisper-subs) plugin buttons, if installed, in the same style
 - red-to-gold progress bars and mini play buttons
 
 The fonts are served from `assets/fonts/` through relative paths: nothing else to install. Both are SIL OFL 1.1 and include French accents.

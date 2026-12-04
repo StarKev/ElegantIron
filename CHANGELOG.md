@@ -22,6 +22,7 @@
 - Red Play and submit buttons with cut corners and a gold edge
 - Cards with cut corners and a thin gold edge, brighter on hover
 - “Skip intro” button in the same cut-corner style
+- WhisperSubs plugin: “Subtitles” button and “Translate into…” list in the same cut-corner style
 - Red-to-gold progress bars and mini play buttons, on desktop and mobile
 
 ## Project
@@ -55,6 +56,7 @@
 - Boutons Lecture et de validation rouges à coins coupés, bordés d'or
 - Cartes à coins coupés avec un fin liseré or, plus vif au survol
 - Bouton « Passer l'intro » dans le même style à coins coupés
+- Plugin WhisperSubs : bouton « Subtitles » et liste « Translate into… » dans le même style à coins coupés
 - Barres de progression et mini boutons lecture du rouge vers l'or, sur ordinateur et mobile
 
 ## Projet
