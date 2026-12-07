@@ -46,9 +46,9 @@ Collez le même code dans **Paramètres → Affichage → CSS personnalisé**.
 Pour bloquer une version qui ne changera plus, remplacez `@main` par un tag :
 
 ```css
-@import url("https://cdn.jsdelivr.net/gh/StarKev/ElegantIron@v1.0.0/Theme/ElegantIron-latest.css");
+@import url("https://cdn.jsdelivr.net/gh/StarKev/ElegantIron@v1.0.1/Theme/ElegantIron-latest.css");
 /* Seulement si vous utilisez l'extension HUD */
-@import url("https://cdn.jsdelivr.net/gh/StarKev/ElegantIron@v1.0.0/Theme/ElegantIron-hud.css");
+@import url("https://cdn.jsdelivr.net/gh/StarKev/ElegantIron@v1.0.1/Theme/ElegantIron-hud.css");
 ```
 
 ### Option 4 — Sans import par URL

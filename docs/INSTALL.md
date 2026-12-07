@@ -46,9 +46,9 @@ Paste the same code into **Settings → Display → Custom CSS**.
 To lock a version that will never change, replace `@main` with a tag:
 
 ```css
-@import url("https://cdn.jsdelivr.net/gh/StarKev/ElegantIron@v1.0.0/Theme/ElegantIron-latest.css");
+@import url("https://cdn.jsdelivr.net/gh/StarKev/ElegantIron@v1.0.1/Theme/ElegantIron-latest.css");
 /* Only if you use the HUD add-on */
-@import url("https://cdn.jsdelivr.net/gh/StarKev/ElegantIron@v1.0.0/Theme/ElegantIron-hud.css");
+@import url("https://cdn.jsdelivr.net/gh/StarKev/ElegantIron@v1.0.1/Theme/ElegantIron-hud.css");
 ```
 
 ### Option 4 — Without a URL import

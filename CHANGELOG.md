@@ -1,6 +1,38 @@
-# v1.0.0 — First release
+# v1.0.1 — Login page and button fixes
 
 **English** · [Français](#français)
+
+## HUD add-on (`ElegantIron-hud.css`)
+
+- Login page: the title drawn by ElegantFin (“Sign in to continue”) now uses Orbitron in gold
+- Login page: the title is slightly smaller so it stays on one line, including above the narrow manual login form
+- Play and submit buttons: the gold glow on hover now shows (it was clipped away by the cut corners)
+
+## Project
+
+- The weekly ElegantFin check now also watches the two login form classes
+- Updated login screenshots
+
+---
+
+# Français
+
+## Extension HUD (`ElegantIron-hud.css`)
+
+- Page de connexion : le titre dessiné par ElegantFin (« Sign in to continue ») est maintenant en Orbitron doré
+- Page de connexion : titre un peu plus petit pour tenir sur une seule ligne, y compris au-dessus du formulaire manuel étroit
+- Boutons Lecture et de validation : la lueur dorée au survol s'affiche enfin (les coins coupés la masquaient)
+
+## Projet
+
+- La vérification hebdomadaire d'ElegantFin surveille aussi les deux classes des formulaires de connexion
+- Captures de la page de connexion mises à jour
+
+---
+
+# v1.0.0 — First release
+
+**English** · [Français](#français-1)
 
 ## Theme
 

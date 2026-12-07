@@ -10,7 +10,7 @@
 
 [English](./README.md) · **Français**
 
-[![Version](https://img.shields.io/badge/version-1.0.0-C81924.svg)](https://github.com/StarKev/ElegantIron/releases)
+[![Version](https://img.shields.io/badge/version-1.0.1-C81924.svg)](https://github.com/StarKev/ElegantIron/releases)
 [![Jellyfin](https://img.shields.io/badge/Jellyfin-10.11%20%7C%2012-00A4DC.svg)](https://jellyfin.org/)
 [![ElegantFin](https://img.shields.io/badge/ElegantFin-v26.09.05%2B-F2B62C.svg)](https://github.com/lscambo13/ElegantFin)
 [![jsDelivr](https://img.shields.io/jsdelivr/gh/hm/StarKev/ElegantIron?label=jsDelivr%20hits&color=C81924)](https://www.jsdelivr.com/package/gh/StarKev/ElegantIron)
@@ -137,10 +137,10 @@ Pour bloquer une version qui ne changera plus, remplacez les lignes d'ElegantIro
 
 ```css
 /* ElegantIron */
-@import url("https://cdn.jsdelivr.net/gh/StarKev/ElegantIron@v1.0.0/Theme/ElegantIron-latest.css");
+@import url("https://cdn.jsdelivr.net/gh/StarKev/ElegantIron@v1.0.1/Theme/ElegantIron-latest.css");
 
 /* Extension HUD d'ElegantIron (optionnelle) */
-@import url("https://cdn.jsdelivr.net/gh/StarKev/ElegantIron@v1.0.0/Theme/ElegantIron-hud.css");
+@import url("https://cdn.jsdelivr.net/gh/StarKev/ElegantIron@v1.0.1/Theme/ElegantIron-hud.css");
 ```
 
 ### Option 4 — Sans import par URL
