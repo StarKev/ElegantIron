@@ -369,18 +369,10 @@ select.btnWhisperSubsTranslate option {
 .visualLoginForm::before {
     font-family: var(--ei-tech);
     font-weight: 700;
-    letter-spacing: 0.08em;
+    font-size: min(1.6em, 5vw); /* Orbitron est large : à la taille d'ElegantFin, le titre passe sur deux lignes et chevauche le cadre */
+    letter-spacing: 0.05em;
     text-transform: uppercase;
     color: var(--ei-gold);
     text-shadow: var(--ei-glow);
-}
-
-/* --------------------- Écrans étroits : Orbitron est large, sans réduction le titre passe sur deux lignes et chevauche le cadre --------------------- */
-@media (max-width: 600px) {
-    .manualLoginForm::before,
-    .visualLoginForm::before {
-        font-size: 5vw;
-        letter-spacing: 0.05em;
-    }
 }
 /* ================================================= */
