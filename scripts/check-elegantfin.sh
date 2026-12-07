@@ -11,6 +11,7 @@ UPSTREAM_URLS=(
 UPSTREAM_CLASSES=(
     backgroundContainer withBackdrop loginPage detailRibbon skip-button itemProgressBarForeground
     nameContainer parentName cardScalable visualCardBox cardOverlayFab-primary detailButton btnPlay
+    manualLoginForm visualLoginForm
 )
 THEME_FILE="${1:-Theme/ElegantIron-latest.css}"
 shift || true
