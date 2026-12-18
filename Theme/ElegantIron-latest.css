@@ -359,6 +359,18 @@ button.MuiButton-textInherit:focus-visible {
     backdrop-filter: var(--blurLargest);
 }
 
+/* --------------------- Paramètres et menu latéral : Jellyfin n'y montre rien au Tab --------------------- */
+.listItem-border:focus-visible .listItem {
+    background: var(--activeBackgroundColor) !important;
+    border-radius: 0.7em;
+}
+
+.listItem-border:focus-visible .listItem,
+.navMenuOption:focus-visible {
+    outline: 2px solid var(--ei-gold) !important;
+    outline-offset: -2px;
+}
+
 /* --------------------- « Cacher » (épisode suivant) : même gris qu'au survol --------------------- */
 :where(.upNextContainer) .raised:not(.btnStartNow):focus-visible {
     background-color: var(--jf-palette-Button-inheritContainedHoverBg, #616161);

@@ -148,7 +148,7 @@ textarea,
 .btnPlay.detailButton:hover,
 .button-submit:hover {
     filter: brightness(1.15);
-    box-shadow: inset 0 0 0 2px var(--ei-gold), inset 0 0 14px rgb(var(--ei-gold-rgb) / 0.65);
+    box-shadow: inset 0 0 14px rgb(var(--ei-gold-rgb) / 0.65);
 }
 
 .raised.emby-button:not(.button-submit):hover {
@@ -396,13 +396,13 @@ select.btnWhisperSubsTranslate option {
 :root select.btnWhisperSubsTranslate:focus-visible,
 :root .MuiAppBar-root a.MuiButton-textPrimary:focus-visible {
     outline: 2px solid var(--ei-gold) !important;
-    outline-offset: -5px;
+    outline-offset: -2px; /* posé sur le bord : un seul cadre */
 }
 
 .btnPlay.detailButton:focus-visible,
 .button-submit:focus-visible {
     filter: brightness(1.15);
-    box-shadow: inset 0 0 0 2px var(--ei-gold), inset 0 0 14px rgb(var(--ei-gold-rgb) / 0.65);
+    box-shadow: inset 0 0 14px rgb(var(--ei-gold-rgb) / 0.65);
 }
 
 .raised.emby-button:not(.button-submit):focus-visible {
