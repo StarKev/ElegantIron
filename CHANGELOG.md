@@ -1,6 +1,30 @@
-# v1.0.1 — Login page and button fixes
+# v1.0.2 — Keyboard navigation and scrollbars
 
 **English** · [Français](#français)
+
+- Fixed: keyboard navigation (Tab) now looks like mouse hover (buttons, header icons, posters, list rows, login, "Skip intro", HUD buttons)
+- Fixed: without the HUD add-on, hovering "Skip intro" showed white text on a white button
+- Scrollbars take the theme colours again (Jellyfin's dark theme greyed them), and the filter panel looks like the other menus
+- Guides: the ElegantFin Media Bar add-on is for Jellyfin 12; option 4 explained step by step (the previous wording could disable the HUD add-on)
+- ElegantFin check watches more classes; jsDelivr purge retries on failure
+- What to check after an upgrade, in CONTRIBUTING.md
+
+---
+
+# Français
+
+- Corrigé : la navigation au clavier (Tab) a maintenant le même rendu que le survol à la souris (boutons, icônes du haut, affiches, lignes de liste, connexion, « Passer l'intro », boutons du HUD)
+- Corrigé : sans l'extension HUD, le survol de « Passer l'intro » affichait un texte blanc sur un bouton blanc
+- Les barres de défilement reprennent les couleurs du thème (le thème sombre de Jellyfin les grisait), et le panneau des filtres ressemble aux autres menus
+- Guides : l'extension Media Bar d'ElegantFin est réservée à Jellyfin 12 ; option 4 expliquée pas à pas (l'ancienne formulation pouvait désactiver le HUD)
+- Le contrôle ElegantFin surveille plus de classes ; la purge jsDelivr réessaie en cas d'échec
+- Ce qu'il faut vérifier après une mise à jour, dans CONTRIBUTING.md
+
+---
+
+# v1.0.1 — Login page and button fixes
+
+**English** · [Français](#français-1)
 
 ## HUD add-on (`ElegantIron-hud.css`)
 
@@ -32,7 +56,7 @@
 
 # v1.0.0 — First release
 
-**English** · [Français](#français-1)
+**English** · [Français](#français-2)
 
 ## Theme
 

@@ -12,6 +12,9 @@ UPSTREAM_CLASSES=(
     backgroundContainer withBackdrop loginPage detailRibbon skip-button itemProgressBarForeground
     nameContainer parentName cardScalable visualCardBox cardOverlayFab-primary detailButton btnPlay
     manualLoginForm visualLoginForm
+    card-hoverable cardOverlayContainer cardOverlayButton-hover headerButton paper-icon-button-light
+    sectionTitleTextButton emby-tab-button button-link listItem upNextContainer btnStartNow
+    detail-button favorite-button MuiPopover-paper
 )
 THEME_FILE="${1:-Theme/ElegantIron-latest.css}"
 shift || true

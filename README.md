@@ -10,7 +10,7 @@
 
 **English** · [Français](./README.fr.md)
 
-[![Version](https://img.shields.io/badge/version-1.0.1-C81924.svg)](https://github.com/StarKev/ElegantIron/releases)
+[![Version](https://img.shields.io/badge/version-1.0.2-C81924.svg)](https://github.com/StarKev/ElegantIron/releases)
 [![Jellyfin](https://img.shields.io/badge/Jellyfin-10.11%20%7C%2012-00A4DC.svg)](https://jellyfin.org/)
 [![ElegantFin](https://img.shields.io/badge/ElegantFin-v26.09.05%2B-F2B62C.svg)](https://github.com/lscambo13/ElegantFin)
 [![jsDelivr](https://img.shields.io/jsdelivr/gh/hm/StarKev/ElegantIron?label=jsDelivr%20hits&color=C81924)](https://www.jsdelivr.com/package/gh/StarKev/ElegantIron)
@@ -112,7 +112,8 @@ Captured on Jellyfin 12.4 (Modern layout) with ElegantFin v26.09.05 and the jf12
 /* ElegantFin */
 @import url("https://cdn.jsdelivr.net/gh/lscambo13/ElegantFin@main/Theme/ElegantFin-jellyfin-theme-build-latest-minified.css");
 
-/* ElegantFin Media Bar add-on (only if you use the Media Bar plugin) */
+/* ElegantFin Media Bar add-on: Jellyfin 12 with the Media Bar plugin only
+   (on 10.11 it cuts off the movie logo) */
 @import url("https://cdn.jsdelivr.net/gh/lscambo13/ElegantFin@main/Theme/assets/add-ons/media-bar-plugin-support-latest-min.css");
 
 /* ElegantFin Jellyfin 12 companion (Jellyfin 12 only) */
@@ -137,15 +138,34 @@ To lock a version that will never change, replace the ElegantIron lines with (dr
 
 ```css
 /* ElegantIron */
-@import url("https://cdn.jsdelivr.net/gh/StarKev/ElegantIron@v1.0.1/Theme/ElegantIron-latest.css");
+@import url("https://cdn.jsdelivr.net/gh/StarKev/ElegantIron@v1.0.2/Theme/ElegantIron-latest.css");
 
 /* ElegantIron HUD add-on (optional) */
-@import url("https://cdn.jsdelivr.net/gh/StarKev/ElegantIron@v1.0.1/Theme/ElegantIron-hud.css");
+@import url("https://cdn.jsdelivr.net/gh/StarKev/ElegantIron@v1.0.2/Theme/ElegantIron-hud.css");
 ```
 
 ### Option 4 — Without a URL import
 
-Paste the contents of [`ElegantIron-latest.css`](./Theme/ElegantIron-latest.css) in place of its `@import` line. The HUD add-on needs its font files, so keep it as an `@import`.
+Instead of loading ElegantIron from the internet on every visit, you copy its code straight into Jellyfin. Handy if you want to edit the CSS by hand, or keep a copy that never changes on its own (ElegantFin still updates).
+
+1. Open [`ElegantIron-latest.css`](./Theme/ElegantIron-latest.css) and click the **Copy raw file** icon, above the code on the right.
+2. In the **Custom CSS** box, keep the `@import` lines of ElegantFin (and of the jf12 companion on Jellyfin 12), but **remove the `@import` line of `ElegantIron-latest.css`**.
+3. Paste the code **below the last `@import` line**: the browser ignores an `@import` placed after a rule.
+4. Save, then reload the page with Ctrl+F5.
+
+```css
+/* 1. All the @import lines first */
+@import url("…ElegantFin…");
+@import url("…jf12 companion… (Jellyfin 12 only)");
+@import url("https://cdn.jsdelivr.net/gh/StarKev/ElegantIron@main/Theme/ElegantIron-hud.css"); /* if you want the HUD add-on */
+
+/* 2. Then the code copied from ElegantIron-latest.css */
+:root {
+    --ei-red: hsl(356, 78%, 44%);
+    /* … rest of the file … */
+```
+
+Keep the HUD add-on as an `@import`: it loads its fonts from the repository.
 
 > **Important:** ElegantIron must always be loaded **after** ElegantFin and the jf12 companion, and the HUD add-on after ElegantIron. If colors stay indigo, check the import order. Keep the theme set to **Dark** in Settings → Display.
 

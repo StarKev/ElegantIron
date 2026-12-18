@@ -154,7 +154,33 @@
     background-color: var(--ei-red);
 }
 
+/* ElegantFin passe le fond en blanc au survol, alors que le thème écrit le texte en blanc */
+.skip-button:hover {
+    background-color: var(--ei-red-hover);
+}
+
+.skip-button:focus-visible {
+    background-color: var(--ei-red-hover);
+}
+
+.skip-button:active {
+    background-color: var(--ei-red-dark);
+}
+
 /* --------------------- Barres de défilement assorties --------------------- */
+/* Le thème sombre de Jellyfin fixe un gris sur « * » ; les navigateurs récents ignorent alors les règles ::-webkit- */
+/* Contrepartie : dans ces navigateurs, la barre n'a ni coins arrondis ni or plus vif au survol */
+html,
+html * {
+    scrollbar-color: var(--ei-gold-dark) transparent;
+}
+
+/* Barre de la page : transparente, elle montrerait un fond presque noir */
+html {
+    scrollbar-color: var(--ei-gold-dark) var(--ei-carbon-2);
+}
+
+/* Navigateurs sans scrollbar-color (anciennes TV) */
 ::-webkit-scrollbar-thumb {
     background: var(--ei-gold-dark);
     border-radius: 8px;
@@ -162,5 +188,215 @@
 
 ::-webkit-scrollbar-thumb:hover {
     background: var(--ei-gold);
+}
+/* ================================================= */
+
+
+/* ======================== CLAVIER ======================== */
+/* ElegantFin et Jellyfin n'écrivent la plupart des effets que pour :hover : au Tab, il faut le même rendu */
+/* :focus-visible seulement, et jamais dans la même liste que :hover (un vieux navigateur ignorerait toute la règle) */
+
+/* --------------------- Contour de repère (Jellyfin retire le sien en !important) --------------------- */
+.detailButton.emby-button:focus-visible,
+.raised.emby-button:focus-visible,
+.button-link.emby-button:focus-visible,
+.emby-tab-button:focus-visible,
+.MuiAppBar-root a.MuiButton-textPrimary:focus-visible {
+    outline: 2px solid var(--ei-gold) !important;
+    outline-offset: 2px;
+}
+
+/* --------------------- Icônes du haut et boutons ronds des fiches : fond rouge --------------------- */
+.headerButton:focus-visible,
+.MuiAppBar-root .MuiIconButton-root:focus-visible,
+.MuiIconButton-root.cardOverlayButton:not(.cardOverlayFab-primary):focus-visible,
+.detailButton.emby-button:not(.btnPlay):focus-visible {
+    background: var(--ei-red) !important;
+    color: #fff !important;
+}
+
+/* --------------------- Autres boutons à icône (flèches, menu d'une affiche, barre de lecture, barre d'outils) --------------------- */
+/* Jellyfin 10.11 : fond rouge plein, comme au survol */
+.paper-icon-button-light:not(.MuiIconButton-root):not(.headerButton):not(.detailButton):not(.cardOverlayFab-primary):not(.alphaPickerButton):focus-visible {
+    background-color: var(--hoverBackgroundColor) !important;
+    color: var(--zeroContrastColor) !important;
+}
+
+/* Jellyfin 12 (reconnu à sa barre du haut) : au survol, seulement une teinte rouge */
+:root:has(.MuiAppBar-root) .paper-icon-button-light:not(.MuiIconButton-root):not(.headerButton):not(.detailButton):not(.cardOverlayFab-primary):not(.alphaPickerButton):focus-visible {
+    background-color: var(--semiTransparentAccentColor) !important;
+    color: var(--accentColor) !important;
+}
+
+/* --------------------- Onglets et lettres (Jellyfin 10.11 et disposition classique) --------------------- */
+.sectionTabs .emby-tab-button:focus-visible {
+    background-color: var(--hoverTabBackgroundColor);
+    color: var(--zeroContrastColor);
+}
+
+.alphaPickerButton:focus-visible {
+    color: var(--fullContrastColor);
+    outline: 2px solid var(--ei-gold) !important;
+}
+
+/* --------------------- Barre du haut et barre d'outils des bibliothèques --------------------- */
+button.MuiButton-textInherit:focus-visible {
+    background-color: var(--ei-red) !important;
+    color: #fff !important;
+}
+
+/* :where() laisse la priorité à l'extension HUD, qui a son propre style d'onglets */
+:where(.MuiAppBar-root) a:where(.MuiButton-colorInherit:not([href="#/"])):focus-visible {
+    background-color: var(--ei-red) !important;
+    color: #fff !important;
+}
+
+.MuiButtonGroup-grouped.MuiButton-contained:focus-visible {
+    background-color: rgb(0 0 0 / 0.12) !important;
+}
+
+.MuiToggleButtonGroup-grouped:focus-visible {
+    background-color: rgb(240 234 226 / 0.08);
+}
+
+/* --------------------- Boutons Lecture et secondaires --------------------- */
+/* :where() : les règles du HUD restent prioritaires, même si le thème est collé après lui (option 4) */
+.btnPlay:where(.detailButton):focus-visible {
+    background-color: var(--btnPlayColor);
+    color: var(--zeroContrastColor);
+    filter: brightness(1.1);
+}
+
+.raised.emby-button:where(:not(.button-submit)):focus-visible {
+    background-color: var(--jf-palette-Button-inheritContainedHoverBg, rgb(72 50 50));
+}
+
+/* --------------------- Titres de sections et liens --------------------- */
+.sectionTitleTextButton:focus-visible {
+    color: var(--fullContrastColor) !important;
+}
+
+.button-link:focus-visible {
+    color: var(--textColor) !important;
+}
+
+.textActionButton:focus-visible {
+    text-decoration: underline;
+}
+
+/* --------------------- Affiches : le focus est sur un élément à l'intérieur de la carte --------------------- */
+/* Règles avec :has() séparées : un navigateur qui ne le connaît pas les ignore seules */
+/* Hors @media (hover) : une TV ou une tablette avec clavier n'a pas de survol, mais a un focus */
+.card:has(:focus-visible) .cardBox .cardScalable {
+    box-shadow: 0 0 0 2px var(--ei-gold), 0 6px 22px rgb(var(--ei-gold-rgb) / 0.3);
+}
+
+/* TV et télécommande : c'est la carte elle-même qui prend le focus */
+.card:focus-visible .cardBox .cardScalable {
+    box-shadow: 0 0 0 2px var(--ei-gold), 0 6px 22px rgb(var(--ei-gold-rgb) / 0.3);
+}
+
+/* Carte d'un utilisateur (connexion) : même bordure et mêmes coins qu'à la souris */
+#loginPage .card:focus-visible .cardBox:not(.visualCardBox) .cardScalable {
+    border-color: var(--darkerBorderColor) !important;
+}
+
+#loginPage .card:focus-visible .cardScalable {
+    border-radius: var(--largeRadius);
+}
+
+.card-hoverable:has(:focus-visible) .cardScalable {
+    border-color: var(--cardHoverBorderColor) !important;
+    transform: scale(1.02);
+}
+
+.card-hoverable:has(:focus-visible) .cardImageContainer {
+    transform: scale(1.025);
+}
+
+/* Reflet qui glisse hors de l'affiche, comme au survol */
+.card-hoverable:has(:focus-visible) .cardOverlayContainer::after {
+    transform: translateY(100%) translateX(0);
+}
+
+.backdropCard.card-hoverable:has(:focus-visible) .cardOverlayContainer::after,
+.overflowBackdropCard.card-hoverable:has(:focus-visible) .cardOverlayContainer::after {
+    transform: translateY(0) translateX(100%);
+}
+
+.cardOverlayContainer:has(> button:focus-visible) {
+    backdrop-filter: var(--blurDefault);
+}
+
+/* Sur un bouton de l'affiche, l'image ne s'agrandit pas (comme ElegantFin à la souris) */
+.cardScalable:has(.cardOverlayButton-hover:focus-visible) > .cardImageContainer {
+    transform: scale(1);
+}
+
+.cardOverlayFab-primary:focus-visible {
+    transform: scale(1.4) !important;
+}
+
+/* --------------------- Lignes de liste (épisodes, chansons) --------------------- */
+/* TV : la ligne elle-même prend le focus */
+.listItem:focus-visible {
+    background: var(--activeBackgroundColor) !important;
+    border-radius: 0.7em;
+    color: var(--hoverTextColor) !important;
+}
+
+.listItem:has(:focus-visible) {
+    background: var(--activeBackgroundColor) !important;
+    border-radius: 0.7em;
+    color: var(--hoverTextColor) !important;
+}
+
+.listItem:has(:focus-visible) .listItemBodyText,
+.listItem:has(:focus-visible) .secondary {
+    color: var(--hoverTextColor) !important;
+}
+
+.listItem-largeImage:has(:focus-visible) {
+    backdrop-filter: var(--blurLargest);
+}
+
+/* --------------------- « Cacher » (épisode suivant) : même gris qu'au survol --------------------- */
+:where(.upNextContainer) .raised:not(.btnStartNow):focus-visible {
+    background-color: var(--jf-palette-Button-inheritContainedHoverBg, #616161);
+}
+
+/* --------------------- Plugin Media Bar : Infos en rouge, cœur en teinte claire --------------------- */
+:where(#slides-container .detailButton).detail-button:focus-visible {
+    background: var(--ei-red);
+    color: #fff;
+}
+
+:where(#slides-container) .favorite-button:focus-visible {
+    background: var(--dimTextColor);
+    color: var(--zeroContrastColor);
+}
+/* ================================================= */
+
+
+/* ======================== PANNEAU DES FILTRES ======================== */
+/* --------------------- Même habillage que les autres menus (ElegantFin ne le stylise pas) --------------------- */
+.MuiPopover-paper:has(.MuiAccordion-root) {
+    background: var(--drawerColor) !important;
+    border: var(--defaultBorder);
+    border-radius: var(--largeRadius);
+    backdrop-filter: var(--blurDefault);
+}
+
+.MuiPopover-paper .MuiAccordion-root {
+    background: transparent;
+    box-shadow: none;
+}
+
+.MuiPopover-paper .MuiAccordionSummary-root:hover {
+    background: var(--activeBackgroundColor);
+}
+
+.MuiPopover-paper .MuiAccordionSummary-root:focus-visible {
+    background: var(--activeBackgroundColor);
 }
 /* ================================================= */

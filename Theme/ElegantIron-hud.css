@@ -178,10 +178,14 @@ textarea,
     transition: box-shadow 0.15s, color 0.15s;
 }
 
-.MuiAppBar-root a.MuiButton-colorInherit:hover,
-.MuiAppBar-root a.MuiButton-colorInherit:focus-visible {
+.MuiAppBar-root a.MuiButton-colorInherit:hover {
     box-shadow: inset 0 -2px 0 var(--ei-gold) !important;
     color: var(--ei-gold);
+}
+
+.MuiAppBar-root a.MuiButton-colorInherit:focus-visible {
+    box-shadow: inset 0 -2px 0 var(--ei-gold) !important;
+    color: #fff; /* comme à la souris */
 }
 
 .MuiAppBar-root a.MuiButton-colorPrimary {
@@ -374,5 +378,81 @@ select.btnWhisperSubsTranslate option {
     text-transform: uppercase;
     color: var(--ei-gold);
     text-shadow: var(--ei-glow);
+}
+/* ================================================= */
+
+
+/* ======================== CLAVIER ======================== */
+/* Au Tab, même rendu qu'à la souris. Règles séparées de celles de :hover (vieux navigateurs) */
+
+/* --------------------- Coins coupés : un contour extérieur serait masqué, il passe à l'intérieur --------------------- */
+/* :root : passe devant le contour du thème, même s'il est collé après (option 4) */
+:root .btnPlay.detailButton:focus-visible,
+:root .button-submit:focus-visible,
+:root .raised.emby-button:focus-visible,
+:root .skip-button:focus-visible,
+:root .button-container .play-button:focus-visible,
+:root .detailButton.btnWhisperSubsDetail:focus-visible,
+:root select.btnWhisperSubsTranslate:focus-visible,
+:root .MuiAppBar-root a.MuiButton-textPrimary:focus-visible {
+    outline: 2px solid var(--ei-gold) !important;
+    outline-offset: -5px;
+}
+
+.btnPlay.detailButton:focus-visible,
+.button-submit:focus-visible {
+    filter: brightness(1.15);
+    box-shadow: inset 0 0 0 2px var(--ei-gold), inset 0 0 14px rgb(var(--ei-gold-rgb) / 0.65);
+}
+
+.raised.emby-button:not(.button-submit):focus-visible {
+    background-color: rgb(var(--ei-gold-rgb) / 0.22);
+}
+
+.skip-button:focus-visible {
+    background-color: var(--ei-red-hover);
+}
+
+.button-container .detail-button:focus-visible,
+.button-container .favorite-button:focus-visible {
+    background: rgb(var(--ei-gold-rgb) / 0.22) !important;
+}
+
+.detailButton.btnWhisperSubsDetail:focus-visible,
+select.btnWhisperSubsTranslate:focus-visible {
+    background-color: rgb(var(--ei-gold-rgb) / 0.22);
+}
+
+.cardOverlayFab-primary:focus-visible {
+    filter: brightness(1.15);
+}
+
+/* --------------------- Affiches : liseré or vif, comme au survol --------------------- */
+.card:not([data-type="Person"]):has(:focus-visible) .cardBox:not(.visualCardBox) .cardScalable::after {
+    --ei-frame: var(--ei-gold);
+    border-width: 2px;
+    background:
+        linear-gradient(135deg, transparent 50%, var(--ei-frame) 50% calc(50% + 2px), transparent 0) top left / 16px 16px,
+        linear-gradient(315deg, transparent 50%, var(--ei-frame) 50% calc(50% + 2px), transparent 0) bottom right / 16px 16px;
+    background-origin: border-box;
+    background-repeat: no-repeat;
+    box-shadow: inset 0 0 14px rgb(var(--ei-gold-rgb) / 0.4);
+}
+
+/* Carte d'un utilisateur (connexion) au clavier : coins nets, comme au repos */
+#loginPage .card:focus-visible .cardBox:not(.visualCardBox) .cardScalable {
+    border-radius: 0;
+}
+
+/* TV et télécommande : c'est la carte elle-même qui prend le focus */
+.card:not([data-type="Person"]):focus-visible .cardBox:not(.visualCardBox) .cardScalable::after {
+    --ei-frame: var(--ei-gold);
+    border-width: 2px;
+    background:
+        linear-gradient(135deg, transparent 50%, var(--ei-frame) 50% calc(50% + 2px), transparent 0) top left / 16px 16px,
+        linear-gradient(315deg, transparent 50%, var(--ei-frame) 50% calc(50% + 2px), transparent 0) bottom right / 16px 16px;
+    background-origin: border-box;
+    background-repeat: no-repeat;
+    box-shadow: inset 0 0 14px rgb(var(--ei-gold-rgb) / 0.4);
 }
 /* ================================================= */

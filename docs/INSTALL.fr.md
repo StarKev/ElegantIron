@@ -22,7 +22,8 @@
 /* ElegantFin */
 @import url("https://cdn.jsdelivr.net/gh/lscambo13/ElegantFin@main/Theme/ElegantFin-jellyfin-theme-build-latest-minified.css");
 
-/* Extension Media Bar d'ElegantFin (seulement si vous utilisez le plugin Media Bar) */
+/* Extension Media Bar d'ElegantFin : Jellyfin 12 avec le plugin Media Bar uniquement
+   (sur 10.11, elle coupe le logo du film) */
 @import url("https://cdn.jsdelivr.net/gh/lscambo13/ElegantFin@main/Theme/assets/add-ons/media-bar-plugin-support-latest-min.css");
 
 /* Compagnon Jellyfin 12 d'ElegantFin (Jellyfin 12 uniquement) */
@@ -46,14 +47,33 @@ Collez le même code dans **Paramètres → Affichage → CSS personnalisé**.
 Pour bloquer une version qui ne changera plus, remplacez `@main` par un tag :
 
 ```css
-@import url("https://cdn.jsdelivr.net/gh/StarKev/ElegantIron@v1.0.1/Theme/ElegantIron-latest.css");
+@import url("https://cdn.jsdelivr.net/gh/StarKev/ElegantIron@v1.0.2/Theme/ElegantIron-latest.css");
 /* Seulement si vous utilisez l'extension HUD */
-@import url("https://cdn.jsdelivr.net/gh/StarKev/ElegantIron@v1.0.1/Theme/ElegantIron-hud.css");
+@import url("https://cdn.jsdelivr.net/gh/StarKev/ElegantIron@v1.0.2/Theme/ElegantIron-hud.css");
 ```
 
 ### Option 4 — Sans import par URL
 
-Collez le contenu de [`ElegantIron-latest.css`](../Theme/ElegantIron-latest.css) à la place de sa ligne `@import`. L'extension HUD a besoin de ses polices : gardez-la en `@import`.
+Au lieu de charger ElegantIron depuis internet à chaque visite, vous copiez son code directement dans Jellyfin. Pratique pour modifier le CSS à la main ou garder une copie qui ne change pas toute seule (ElegantFin continue d'évoluer).
+
+1. Ouvrez [`ElegantIron-latest.css`](../Theme/ElegantIron-latest.css) et cliquez sur l'icône **Copy raw file**, au-dessus du code à droite.
+2. Dans la case **CSS personnalisé**, gardez les lignes `@import` d'ElegantFin (et du compagnon jf12 sur Jellyfin 12), mais **retirez la ligne `@import` d'`ElegantIron-latest.css`**.
+3. Collez le code **sous la dernière ligne `@import`** : le navigateur ignore un `@import` placé après une règle.
+4. Enregistrez, puis rechargez la page avec Ctrl+F5.
+
+```css
+/* 1. D'abord toutes les lignes @import */
+@import url("…ElegantFin…");
+@import url("…compagnon jf12… (Jellyfin 12 uniquement)");
+@import url("https://cdn.jsdelivr.net/gh/StarKev/ElegantIron@main/Theme/ElegantIron-hud.css"); /* si vous voulez l'extension HUD */
+
+/* 2. Ensuite le code copié depuis ElegantIron-latest.css */
+:root {
+    --ei-red: hsl(356, 78%, 44%);
+    /* … reste du fichier … */
+```
+
+Gardez l'extension HUD en `@import` : elle charge ses polices depuis le dépôt.
 
 > **Important :** ElegantIron doit toujours être chargé **après** ElegantFin et le compagnon jf12, et l'extension HUD après ElegantIron.
 
