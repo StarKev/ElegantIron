@@ -103,6 +103,12 @@ textarea,
     color: #fff;
 }
 
+/* ElegantFin impose au bouton valider un bord et des coins arrondis en !important : le cadre or passait à l'intérieur */
+:is(.button-submit, #ei) {
+    border: 0 !important;
+    border-radius: 0 !important;
+}
+
 /* --------------------- Boutons secondaires (Programmes, Guide...) : sombres, liseré or discret --------------------- */
 .raised.emby-button:not(.button-submit) {
     background-color: rgb(var(--ei-gold-rgb) / 0.08);
@@ -521,6 +527,78 @@ select.btnWhisperSubsTranslate:focus-visible {
 
 .cardOverlayFab-primary:focus-visible {
     filter: brightness(1.15);
+}
+
+/* --------------------- Biseaux : la découpe enlève le contour dans les deux coins coupés, on le redessine --------------------- */
+.btnPlay.detailButton:hover,
+.button-submit:hover,
+.skip-button:hover,
+.button-container .play-button:hover {
+    --ei-bevel: var(--ei-gold);
+}
+
+.btnPlay.detailButton:focus-visible,
+.button-submit:focus-visible,
+.skip-button:focus-visible,
+.button-container .play-button:focus-visible,
+.MuiAppBar-root a.MuiButton-textPrimary:focus-visible {
+    --ei-bevel: var(--ei-gold);
+}
+
+.btnPlay.detailButton:hover,
+.button-submit:hover {
+    background-image: linear-gradient(135deg, transparent 50%, var(--ei-bevel) 50% calc(50% + 2px), transparent 0), linear-gradient(315deg, transparent 50%, var(--ei-bevel) 50% calc(50% + 2px), transparent 0), linear-gradient(135deg, var(--ei-red-hover), var(--ei-red) 60%, var(--ei-red-dark));
+    background-size: 10px 10px, 10px 10px, auto;
+    background-position: top left, bottom right, 0 0;
+    background-repeat: no-repeat, no-repeat, repeat;
+}
+
+.btnPlay.detailButton:focus-visible,
+.button-submit:focus-visible {
+    background-image: linear-gradient(135deg, transparent 50%, var(--ei-bevel) 50% calc(50% + 2px), transparent 0), linear-gradient(315deg, transparent 50%, var(--ei-bevel) 50% calc(50% + 2px), transparent 0), linear-gradient(135deg, var(--ei-red-hover), var(--ei-red) 60%, var(--ei-red-dark));
+    background-size: 10px 10px, 10px 10px, auto;
+    background-position: top left, bottom right, 0 0;
+    background-repeat: no-repeat, no-repeat, repeat;
+}
+
+/* Ceux-ci ont un fond uni : seuls les biseaux sont en image */
+.skip-button:hover,
+.button-container .play-button:hover {
+    background-image: linear-gradient(135deg, transparent 50%, var(--ei-bevel) 50% calc(50% + 2px), transparent 0), linear-gradient(315deg, transparent 50%, var(--ei-bevel) 50% calc(50% + 2px), transparent 0);
+    background-size: 10px 10px;
+    background-position: top left, bottom right;
+    background-repeat: no-repeat;
+}
+
+.skip-button:focus-visible,
+.button-container .play-button:focus-visible,
+.MuiAppBar-root a.MuiButton-textPrimary:focus-visible {
+    background-image: linear-gradient(135deg, transparent 50%, var(--ei-bevel) 50% calc(50% + 2px), transparent 0), linear-gradient(315deg, transparent 50%, var(--ei-bevel) 50% calc(50% + 2px), transparent 0);
+    background-size: 10px 10px;
+    background-position: top left, bottom right;
+    background-repeat: no-repeat;
+}
+
+/* Le fond en !important d'ElegantFin effacerait ces images sur le bouton valider */
+:is(.button-submit, #ei):hover,
+:is(.button-submit, #ei):focus-visible {
+    background-image: linear-gradient(135deg, transparent 50%, var(--ei-gold) 50% calc(50% + 2px), transparent 0), linear-gradient(315deg, transparent 50%, var(--ei-gold) 50% calc(50% + 2px), transparent 0) !important;
+    background-size: 10px 10px !important;
+    background-position: top left, bottom right !important;
+    background-repeat: no-repeat !important;
+}
+
+/* Boutons sombres : leur liseré discret, lui aussi, sur les biseaux */
+.raised.emby-button:not(.button-submit) {
+    background-image: linear-gradient(135deg, transparent 50%, rgb(var(--ei-gold-rgb) / 0.35) 50% calc(50% + 1px), transparent 0), linear-gradient(315deg, transparent 50%, rgb(var(--ei-gold-rgb) / 0.35) 50% calc(50% + 1px), transparent 0);
+    background-size: 10px 10px;
+    background-position: top left, bottom right;
+    background-repeat: no-repeat;
+    background-origin: border-box;
+}
+
+.raised.emby-button:not(.button-submit):focus-visible {
+    background-image: linear-gradient(135deg, transparent 50%, var(--ei-gold) 50% calc(50% + 2px), transparent 0), linear-gradient(315deg, transparent 50%, var(--ei-gold) 50% calc(50% + 2px), transparent 0);
 }
 
 /* --------------------- Affiches : liseré or vif, comme au survol --------------------- */
