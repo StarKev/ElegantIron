@@ -216,16 +216,15 @@ html {
 }
 
 /* --------------------- Autres boutons à icône (flèches, menu d'une affiche, barre de lecture, barre d'outils) --------------------- */
-/* Jellyfin 10.11 : fond rouge plein, comme au survol */
+/* Fond rouge plein, comme au survol */
 .paper-icon-button-light:not(.MuiIconButton-root):not(.headerButton):not(.detailButton):not(.cardOverlayFab-primary):not(.alphaPickerButton):focus-visible {
     background-color: var(--hoverBackgroundColor) !important;
     color: var(--zeroContrastColor) !important;
 }
 
-/* Jellyfin 12 (reconnu à sa barre du haut) : au survol, seulement une teinte rouge */
-:root:has(.MuiAppBar-root) .paper-icon-button-light:not(.MuiIconButton-root):not(.headerButton):not(.detailButton):not(.cardOverlayFab-primary):not(.alphaPickerButton):focus-visible {
-    background-color: var(--semiTransparentAccentColor) !important;
-    color: var(--accentColor) !important;
+/* Bouton Lecture d'un épisode : même agrandissement qu'au survol */
+.listItemImageButton:focus-visible {
+    transform: scale(1.2);
 }
 
 /* --------------------- Onglets et lettres (Jellyfin 10.11 et disposition classique) --------------------- */
