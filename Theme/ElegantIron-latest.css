@@ -192,6 +192,14 @@ html {
 /* ================================================= */
 
 
+/* ======================== PASTILLE DE NOMBRE (séries, saisons) ======================== */
+.countIndicator.indicator {
+    background: var(--ei-red) !important;
+    color: #fff !important;
+}
+/* ================================================= */
+
+
 /* ======================== CLAVIER ======================== */
 /* ElegantFin et Jellyfin n'écrivent la plupart des effets que pour :hover : au Tab, il faut le même rendu */
 /* :focus-visible seulement, et jamais dans la même liste que :hover (un vieux navigateur ignorerait toute la règle) */
@@ -367,6 +375,13 @@ button.MuiButton-textInherit:focus-visible {
 
 .listItem-border:focus-visible .listItem,
 .navMenuOption:focus-visible {
+    outline: 2px solid var(--ei-gold) !important;
+    outline-offset: -2px;
+}
+
+/* --------------------- Sections repliables du panneau des filtres --------------------- */
+.emby-collapsible-button:focus-visible {
+    background: var(--activeBackgroundColor) !important;
     outline: 2px solid var(--ei-gold) !important;
     outline-offset: -2px;
 }

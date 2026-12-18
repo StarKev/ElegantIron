@@ -4,6 +4,11 @@
 
 - Fixed: keyboard navigation (Tab) now looks like mouse hover (buttons, header icons, posters, list rows, login, "Skip intro", HUD buttons)
 - Fixed: without the HUD add-on, hovering "Skip intro" showed white text on a white button
+- Fixed: the settings page and side menu now show where you are with Tab
+- Fixed: the filter sections show where you are with Tab; the episode count badge is red instead of blue
+- HUD add-on: the multi-select overlay follows the cut-corner shape
+- HUD add-on: the red buttons (Play, submit, "Skip intro") get their gold outline only on hover or Tab
+- HUD add-on: actor portraits and episode thumbnails get the same cut-corner frame as posters; focused buttons show a single frame
 - Scrollbars take the theme colours again (Jellyfin's dark theme greyed them), and the filter panel looks like the other menus
 - Guides: the ElegantFin Media Bar add-on is for Jellyfin 12; option 4 explained step by step (the previous wording could disable the HUD add-on)
 - ElegantFin check watches more classes; jsDelivr purge retries on failure
@@ -15,6 +20,11 @@
 
 - Corrigé : la navigation au clavier (Tab) a maintenant le même rendu que le survol à la souris (boutons, icônes du haut, affiches, lignes de liste, connexion, « Passer l'intro », boutons du HUD)
 - Corrigé : sans l'extension HUD, le survol de « Passer l'intro » affichait un texte blanc sur un bouton blanc
+- Corrigé : la page des paramètres et le menu latéral montrent maintenant où l'on est avec Tab
+- Corrigé : les sections des filtres montrent où l'on est avec Tab ; la pastille du nombre d'épisodes est rouge au lieu de bleue
+- Extension HUD : le voile de sélection multiple suit la forme à coins coupés
+- Extension HUD : les boutons rouges (Lecture, valider, « Passer l'intro ») n'ont leur contour or qu'au survol ou au Tab
+- Extension HUD : les portraits d'acteurs et les vignettes d'épisodes prennent le même cadre à coins coupés que les affiches ; un seul cadre sur les boutons visés
 - Les barres de défilement reprennent les couleurs du thème (le thème sombre de Jellyfin les grisait), et le panneau des filtres ressemble aux autres menus
 - Guides : l'extension Media Bar d'ElegantFin est réservée à Jellyfin 12 ; option 4 expliquée pas à pas (l'ancienne formulation pouvait désactiver le HUD)
 - Le contrôle ElegantFin surveille plus de classes ; la purge jsDelivr réessaie en cas d'échec

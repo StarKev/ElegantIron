@@ -99,7 +99,7 @@ textarea,
     border: 0;
     border-radius: 0;
     clip-path: var(--ei-cut);
-    box-shadow: inset 0 0 0 2px var(--ei-gold);
+    box-shadow: none;
     color: #fff;
 }
 
@@ -116,7 +116,7 @@ textarea,
 .skip-button {
     border-radius: 0;
     clip-path: var(--ei-cut);
-    box-shadow: inset 0 0 0 2px var(--ei-gold);
+    box-shadow: none;
     font-family: var(--ei-tech);
     letter-spacing: 0.08em;
     text-transform: uppercase;
@@ -124,6 +124,7 @@ textarea,
 
 .skip-button:hover {
     background-color: var(--ei-red-hover);
+    box-shadow: inset 0 0 0 2px var(--ei-gold);
 }
 
 /* --------------------- L'icône du bouton est un mot changé en pictogramme : ni majuscules ni espacement --------------------- */
@@ -148,7 +149,7 @@ textarea,
 .btnPlay.detailButton:hover,
 .button-submit:hover {
     filter: brightness(1.15);
-    box-shadow: inset 0 0 14px rgb(var(--ei-gold-rgb) / 0.65);
+    box-shadow: inset 0 0 0 2px var(--ei-gold), inset 0 0 14px rgb(var(--ei-gold-rgb) / 0.65);
 }
 
 .raised.emby-button:not(.button-submit):hover {
@@ -200,11 +201,16 @@ textarea,
 .button-container .play-button {
     border-radius: 0 !important;
     clip-path: var(--ei-cut);
-    box-shadow: inset 0 0 0 2px var(--ei-gold) !important;
+    border-color: transparent !important;
+    box-shadow: none !important;
     font-family: var(--ei-tech);
     font-weight: 600;
     letter-spacing: 0.1em;
     text-transform: uppercase;
+}
+
+.button-container .play-button:hover {
+    box-shadow: inset 0 0 0 2px var(--ei-gold) !important;
 }
 
 /* --------------------- L'icône de lecture est un mot (play_arrow) changé en pictogramme : ni majuscules ni espacement --------------------- */
@@ -285,20 +291,26 @@ select.btnWhisperSubsTranslate option {
 
 
 /* ======================== CARTES ET CONTINUER ======================== */
-/* --------------------- Cartes : coins haut gauche et bas droite coupés en permanence, comme les boutons (portraits de personnes exclus) --------------------- */
-.card:not([data-type="Person"]) .cardBox:not(.visualCardBox) .cardScalable {
+/* --------------------- Cartes : coins haut gauche et bas droite coupés en permanence, comme les boutons --------------------- */
+.card.card .cardBox:not(.visualCardBox) .cardScalable {
     border: 0 !important; /* ElegantFin pose sa propre bordure en !important : elle doublait le liseré et décalait les biseaux */
     border-radius: 0;
     box-shadow: none;
     clip-path: var(--ei-cut-card);
 }
 
-.card:not([data-type="Person"]) .cardBox:not(.visualCardBox) .cardScalable > * {
+.card.card .cardBox:not(.visualCardBox) .cardScalable > * {
     border-radius: 0;
 }
 
+/* Acteurs : ElegantFin les arrondit, ils prennent le même cadre que les affiches */
+.card:is(.personCard, [data-type="Person"]) .cardBox:not(.visualCardBox) .cardScalable,
+.card:is(.personCard, [data-type="Person"]) .cardBox:not(.visualCardBox) .cardScalable * {
+    border-radius: 0 !important;
+}
+
 /* --------------------- Liseré complet avec les deux biseaux : or discret au repos --------------------- */
-.card:not([data-type="Person"]) .cardBox:not(.visualCardBox) .cardScalable::after {
+.card.card .cardBox:not(.visualCardBox) .cardScalable::after {
     --ei-frame: rgb(var(--ei-gold-rgb) / 0.3);
     content: "";
     position: absolute;
@@ -314,8 +326,8 @@ select.btnWhisperSubsTranslate option {
 
 /* --------------------- Carte sélectionnée : liseré or vif, plus épais, avec une lueur intérieure --------------------- */
 @media (hover: hover) {
-    .card:not([data-type="Person"]):hover .cardBox:not(.visualCardBox) .cardScalable::after,
-    .card:not([data-type="Person"]):focus .cardBox:not(.visualCardBox) .cardScalable::after {
+    .card.card:hover .cardBox:not(.visualCardBox) .cardScalable::after,
+    .card.card:focus .cardBox:not(.visualCardBox) .cardScalable::after {
         --ei-frame: var(--ei-gold);
         border-width: 2px;
         background:
@@ -337,6 +349,90 @@ select.btnWhisperSubsTranslate option {
     font-size: 0.8rem;
     letter-spacing: 0.06em;
     text-transform: uppercase;
+}
+
+/* --------------------- Vignettes d'épisodes (liste d'une saison) : même cadre que les affiches --------------------- */
+.listItemImage.listItemImage-large {
+    border: 0 !important;
+    border-radius: 0 !important;
+    box-shadow: none !important;
+    clip-path: var(--ei-cut-card);
+}
+
+.listItemImage.listItemImage-large::after {
+    --ei-frame: rgb(var(--ei-gold-rgb) / 0.3);
+    content: "";
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    border: 1px solid var(--ei-frame);
+    background:
+        linear-gradient(135deg, transparent 50%, var(--ei-frame) 50% calc(50% + 1px), transparent 0) top left / 16px 16px,
+        linear-gradient(315deg, transparent 50%, var(--ei-frame) 50% calc(50% + 1px), transparent 0) bottom right / 16px 16px;
+    background-origin: border-box;
+    background-repeat: no-repeat;
+}
+
+@media (hover: hover) {
+    .listItem:hover .listItemImage.listItemImage-large::after {
+        --ei-frame: var(--ei-gold);
+    }
+}
+
+.listItem:has(:focus-visible) .listItemImage.listItemImage-large::after {
+    --ei-frame: var(--ei-gold);
+}
+
+/* --------------------- Sélection multiple : le voile prend la forme de la carte --------------------- */
+/* ElegantFin lui donne une hauteur et des coins à part : on reprend les proportions de la carte */
+.portraitCard .itemSelectionPanel > .checkboxContainer,
+.overflowPortraitCard .itemSelectionPanel > .checkboxContainer {
+    height: auto !important;
+    aspect-ratio: 2 / 3;
+}
+
+.backdropCard .itemSelectionPanel > .checkboxContainer,
+.overflowBackdropCard .itemSelectionPanel > .checkboxContainer,
+.smallBackdropCard .itemSelectionPanel > .checkboxContainer,
+.overflowSmallBackdropCard .itemSelectionPanel > .checkboxContainer {
+    height: auto !important;
+    aspect-ratio: 16 / 9;
+}
+
+.squareCard .itemSelectionPanel > .checkboxContainer,
+.overflowSquareCard .itemSelectionPanel > .checkboxContainer {
+    height: auto !important;
+    aspect-ratio: 1;
+}
+
+/* :is(…, #ei) : passe devant les règles d'ElegantFin */
+:is(.itemSelectionPanel, #ei) .checkboxContainer .checkboxOutline.multiSelectCheckboxOutline {
+    border: 0 !important;
+    border-radius: 0 !important;
+    clip-path: var(--ei-cut-card);
+}
+
+/* Sans clavier, le contour blanc de Jellyfin ferait un fil à côté du cadre */
+:is(.itemSelectionPanel, #ei) .emby-checkbox:not(:focus-visible) + span + .multiSelectCheckboxOutline {
+    outline: none !important;
+}
+
+/* Cadre or seulement sur les cartes cochées, au-dessus du voile (sinon les biseaux sont éteints) */
+.itemSelectionPanel .emby-checkbox:checked + span + .multiSelectCheckboxOutline::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    border: 2px solid var(--ei-gold);
+    background:
+        linear-gradient(135deg, transparent 50%, var(--ei-gold) 50% calc(50% + 2px), transparent 0) top left / 16px 16px,
+        linear-gradient(315deg, transparent 50%, var(--ei-gold) 50% calc(50% + 2px), transparent 0) bottom right / 16px 16px;
+    background-origin: border-box;
+    background-repeat: no-repeat;
+}
+
+/* Le liseré de la carte cochée ferait un second trait */
+:is(.card, #ei):has(.chkItemSelect:checked) .cardScalable::after {
+    display: none;
 }
 
 /* --------------------- Barre de progression : dégradé rouge vers or, avec lueur --------------------- */
@@ -428,7 +524,7 @@ select.btnWhisperSubsTranslate:focus-visible {
 }
 
 /* --------------------- Affiches : liseré or vif, comme au survol --------------------- */
-.card:not([data-type="Person"]):has(:focus-visible) .cardBox:not(.visualCardBox) .cardScalable::after {
+.card.card:has(:focus-visible) .cardBox:not(.visualCardBox) .cardScalable::after {
     --ei-frame: var(--ei-gold);
     border-width: 2px;
     background:
@@ -445,7 +541,7 @@ select.btnWhisperSubsTranslate:focus-visible {
 }
 
 /* TV et télécommande : c'est la carte elle-même qui prend le focus */
-.card:not([data-type="Person"]):focus-visible .cardBox:not(.visualCardBox) .cardScalable::after {
+.card.card:focus-visible .cardBox:not(.visualCardBox) .cardScalable::after {
     --ei-frame: var(--ei-gold);
     border-width: 2px;
     background:
