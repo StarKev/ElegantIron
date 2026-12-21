@@ -632,6 +632,30 @@ select.btnWhisperSubsTranslate:focus-visible {
     box-shadow: inset 0 0 14px rgb(var(--ei-gold-rgb) / 0.65) !important;
 }
 
+/* --------------------- « Sauvegarder » des réglages (version 12) : même forme que le bouton valider --------------------- */
+:is(.MuiButton-contained[type="submit"], #ei) {
+    border: 0 !important;
+    border-radius: 0 !important;
+    clip-path: var(--ei-cut);
+    font-family: var(--ei-tech);
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+}
+
+:is(.MuiButton-contained[type="submit"], #ei):hover,
+:is(.MuiButton-contained[type="submit"], #ei):focus-visible {
+    background-image: linear-gradient(135deg, transparent 50%, var(--ei-gold) 50% calc(50% + 2px), transparent 0), linear-gradient(315deg, transparent 50%, var(--ei-gold) 50% calc(50% + 2px), transparent 0) !important;
+    background-size: 10px 10px !important;
+    background-position: top left, bottom right !important;
+    background-repeat: no-repeat !important;
+    box-shadow: inset 0 0 0 2px var(--ei-gold), inset 0 0 14px rgb(var(--ei-gold-rgb) / 0.65);
+}
+
+:is(.MuiButton-contained[type="submit"], #ei):focus-visible {
+    outline: 2px solid var(--ei-gold) !important;
+    outline-offset: -2px;
+}
+
 /* --------------------- Affiches : liseré or vif, comme au survol --------------------- */
 .card.card:has(:focus-visible) .cardBox:not(.visualCardBox) .cardScalable::after {
     --ei-frame: var(--ei-gold);

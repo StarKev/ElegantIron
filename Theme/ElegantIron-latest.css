@@ -392,6 +392,86 @@ button.MuiButton-textInherit:focus-visible {
     background-color: var(--jf-palette-Button-inheritContainedHoverBg, #616161);
 }
 
+/* --------------------- Champs et listes déroulantes : cadre or --------------------- */
+.emby-input:focus,
+.emby-textarea:focus,
+.emby-select-withcolor:focus {
+    border-color: var(--ei-gold) !important;
+}
+
+/* Pages de réglages de la version 12 : autres composants, qui ne montraient qu'un titre rouge ou un trait blanc */
+.MuiFilledInput-root.Mui-focused,
+.MuiOutlinedInput-root.Mui-focused {
+    box-shadow: inset 0 0 0 2px var(--ei-gold);
+}
+
+.MuiFilledInput-root.Mui-focused::after {
+    border-bottom-color: var(--ei-gold);
+}
+
+.MuiFormLabel-root.Mui-focused {
+    color: var(--ei-gold) !important;
+}
+
+/* Le halo animé du bouton visé faisait un rectangle clair au milieu */
+.MuiButton-contained.Mui-focusVisible .MuiTouchRipple-root {
+    display: none;
+}
+
+.MuiButton-contained:focus-visible {
+    outline: 2px solid var(--ei-gold) !important;
+    outline-offset: 2px;
+}
+
+/* --------------------- Curseurs (position, volume) : anneau or sur la poignée. Une règle par navigateur --------------------- */
+.mdl-slider:focus-visible::-webkit-slider-thumb {
+    box-shadow: 0 0 0 4px var(--ei-gold) !important;
+}
+
+.mdl-slider:focus-visible::-moz-range-thumb {
+    box-shadow: 0 0 0 4px var(--ei-gold) !important;
+}
+
+/* --------------------- Éléments restés sans repère ou entourés de blanc (plugins Jellyfin Enhanced et Seerr compris) --------------------- */
+/* La flèche « voir plus » : le contour de la zone ne se voit pas, il va sur l'icône */
+.overview-expand:focus-visible::after {
+    background: var(--ei-red);
+    color: #fff;
+    border-radius: 50%;
+    outline: 2px solid var(--ei-gold);
+}
+
+.overview-expand:focus-visible,
+.elsewhere-link-reset:focus-visible {
+    outline: 2px solid var(--ei-gold) !important;
+    outline-offset: -2px;
+}
+
+.elsewhere-search-button:focus-visible,
+.elsewhere-settings-button:focus-visible,
+.jellyseerr-icon:focus-visible,
+input[type="file"]:focus-visible {
+    outline: 2px solid var(--ei-gold) !important;
+}
+
+/* --------------------- Barre des listes (Trier, Filtrer, ⋮) : aucun repère au Tab --------------------- */
+.btnSort.button-flat:focus-visible,
+.btnFilter.button-flat:focus-visible,
+.btnViewSettings.button-flat:focus-visible {
+    outline: 2px solid var(--ei-gold) !important;
+    outline-offset: -2px;
+}
+
+/* --------------------- Aperçu des sous-titres : Jellyfin y pose un dégradé violet et bleu --------------------- */
+.subtitleappearance-preview {
+    background: linear-gradient(140deg, var(--ei-red-dark), var(--ei-red) 55%, var(--ei-gold)) !important;
+}
+
+/* --------------------- Notifications du plugin Jellyfin Enhanced : bord or au lieu de violet --------------------- */
+.jellyfin-enhanced-toast {
+    border-color: rgb(var(--ei-gold-rgb) / 0.6) !important;
+}
+
 /* --------------------- Plugin Media Bar : Infos en rouge, cœur en teinte claire --------------------- */
 /* Sans cette règle, le navigateur dessine son anneau blanc */
 .button-container .play-button:focus-visible,
