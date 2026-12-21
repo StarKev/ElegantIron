@@ -160,6 +160,8 @@ textarea,
 
 .raised.emby-button:not(.button-submit):hover {
     background-color: rgb(var(--ei-gold-rgb) / 0.22);
+    background-image: linear-gradient(135deg, transparent 50%, var(--ei-gold) 50% calc(50% + 2px), transparent 0), linear-gradient(315deg, transparent 50%, var(--ei-gold) 50% calc(50% + 2px), transparent 0);
+    box-shadow: inset 0 0 0 2px var(--ei-gold); /* même cadre qu'au Tab */
 }
 
 .btnPlay > .detailButton-content,
@@ -216,7 +218,8 @@ textarea,
 }
 
 .button-container .play-button:hover {
-    box-shadow: inset 0 0 0 2px var(--ei-gold) !important;
+    filter: brightness(1.15); /* même effet que Lecture sur les fiches */
+    box-shadow: inset 0 0 0 2px var(--ei-gold), inset 0 0 14px rgb(var(--ei-gold-rgb) / 0.65) !important;
 }
 
 /* --------------------- L'icône de lecture est un mot (play_arrow) changé en pictogramme : ni majuscules ni espacement --------------------- */
@@ -499,6 +502,11 @@ select.btnWhisperSubsTranslate option {
     outline-offset: -2px; /* posé sur le bord : un seul cadre */
 }
 
+.button-container .play-button:focus-visible {
+    filter: brightness(1.15);
+    box-shadow: inset 0 0 14px rgb(var(--ei-gold-rgb) / 0.65) !important;
+}
+
 .btnPlay.detailButton:focus-visible,
 .button-submit:focus-visible {
     filter: brightness(1.15);
@@ -544,6 +552,7 @@ select.btnWhisperSubsTranslate:focus-visible {
 }
 
 .btnPlay.detailButton:hover,
+.button-container .play-button:hover,
 .button-submit:hover {
     background-image: linear-gradient(135deg, transparent 50%, var(--ei-bevel) 50% calc(50% + 2px), transparent 0), linear-gradient(315deg, transparent 50%, var(--ei-bevel) 50% calc(50% + 2px), transparent 0), linear-gradient(135deg, var(--ei-red-hover), var(--ei-red) 60%, var(--ei-red-dark));
     background-size: 10px 10px, 10px 10px, auto;
@@ -552,6 +561,7 @@ select.btnWhisperSubsTranslate:focus-visible {
 }
 
 .btnPlay.detailButton:focus-visible,
+.button-container .play-button:focus-visible,
 .button-submit:focus-visible {
     background-image: linear-gradient(135deg, transparent 50%, var(--ei-bevel) 50% calc(50% + 2px), transparent 0), linear-gradient(315deg, transparent 50%, var(--ei-bevel) 50% calc(50% + 2px), transparent 0), linear-gradient(135deg, var(--ei-red-hover), var(--ei-red) 60%, var(--ei-red-dark));
     background-size: 10px 10px, 10px 10px, auto;
@@ -560,8 +570,7 @@ select.btnWhisperSubsTranslate:focus-visible {
 }
 
 /* Ceux-ci ont un fond uni : seuls les biseaux sont en image */
-.skip-button:hover,
-.button-container .play-button:hover {
+.skip-button:hover {
     background-image: linear-gradient(135deg, transparent 50%, var(--ei-bevel) 50% calc(50% + 2px), transparent 0), linear-gradient(315deg, transparent 50%, var(--ei-bevel) 50% calc(50% + 2px), transparent 0);
     background-size: 10px 10px;
     background-position: top left, bottom right;
@@ -569,7 +578,6 @@ select.btnWhisperSubsTranslate:focus-visible {
 }
 
 .skip-button:focus-visible,
-.button-container .play-button:focus-visible,
 .MuiAppBar-root a.MuiButton-textPrimary:focus-visible {
     background-image: linear-gradient(135deg, transparent 50%, var(--ei-bevel) 50% calc(50% + 2px), transparent 0), linear-gradient(315deg, transparent 50%, var(--ei-bevel) 50% calc(50% + 2px), transparent 0);
     background-size: 10px 10px;
@@ -595,6 +603,7 @@ select.btnWhisperSubsTranslate:focus-visible {
     background-origin: border-box;
 }
 
+.raised.emby-button:not(.button-submit):hover,
 .raised.emby-button:not(.button-submit):focus-visible {
     background-image: linear-gradient(135deg, transparent 50%, var(--ei-gold) 50% calc(50% + 2px), transparent 0), linear-gradient(315deg, transparent 50%, var(--ei-gold) 50% calc(50% + 2px), transparent 0);
 }

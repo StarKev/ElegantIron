@@ -10,6 +10,7 @@
 - HUD add-on: the red buttons (Play, submit, "Skip intro") get their gold outline only on hover or Tab; the outline follows the two cut corners
 - HUD add-on: actor portraits and episode thumbnails get the same cut-corner frame as posters; focused buttons show a single frame
 - HUD add-on: every card title uses Orbitron (posters, landscape thumbnails, actors), not only vertical posters
+- HUD add-on: the dark buttons get the same gold frame on hover as on Tab; the banner "Play" button behaves like "Play" on a movie page; the Tab ring of the banner buttons and the "filter active" dot use the theme colours
 - Scrollbars take the theme colours again (Jellyfin's dark theme greyed them), and the filter panel looks like the other menus
 - Guides: the ElegantFin Media Bar add-on is for Jellyfin 12; option 4 explained step by step (the previous wording could disable the HUD add-on)
 - ElegantFin check watches more classes; jsDelivr purge retries on failure
@@ -27,6 +28,7 @@
 - Extension HUD : les boutons rouges (Lecture, valider, « Passer l'intro ») n'ont leur contour or qu'au survol ou au Tab ; le contour suit les deux coins coupés
 - Extension HUD : les portraits d'acteurs et les vignettes d'épisodes prennent le même cadre à coins coupés que les affiches ; un seul cadre sur les boutons visés
 - Extension HUD : tous les titres sous les cartes sont en Orbitron (affiches, vignettes horizontales, acteurs), plus seulement les affiches verticales
+- Extension HUD : les boutons sombres ont le même cadre or au survol qu'au Tab ; le « Play » de la bannière réagit comme « Lire » sur une fiche ; l'anneau du Tab des boutons de la bannière et le point « filtre actif » sont aux couleurs du thème
 - Les barres de défilement reprennent les couleurs du thème (le thème sombre de Jellyfin les grisait), et le panneau des filtres ressemble aux autres menus
 - Guides : l'extension Media Bar d'ElegantFin est réservée à Jellyfin 12 ; option 4 expliquée pas à pas (l'ancienne formulation pouvait désactiver le HUD)
 - Le contrôle ElegantFin surveille plus de classes ; la purge jsDelivr réessaie en cas d'échec

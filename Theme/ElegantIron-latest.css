@@ -193,7 +193,8 @@ html {
 
 
 /* ======================== PASTILLE DE NOMBRE (séries, saisons) ======================== */
-.countIndicator.indicator {
+.countIndicator.indicator,
+.MuiBadge-badge { /* point « filtre actif » de la version 12 */
     background: var(--ei-red) !important;
     color: #fff !important;
 }
@@ -392,6 +393,14 @@ button.MuiButton-textInherit:focus-visible {
 }
 
 /* --------------------- Plugin Media Bar : Infos en rouge, cœur en teinte claire --------------------- */
+/* Sans cette règle, le navigateur dessine son anneau blanc */
+.button-container .play-button:focus-visible,
+.button-container .detail-button:focus-visible,
+.button-container .favorite-button:focus-visible {
+    outline: 2px solid var(--ei-gold) !important;
+    outline-offset: 2px;
+}
+
 :where(#slides-container .detailButton).detail-button:focus-visible {
     background: var(--ei-red);
     color: #fff;
