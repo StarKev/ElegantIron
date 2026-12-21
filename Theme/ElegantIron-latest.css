@@ -472,6 +472,37 @@ input[type="file"]:focus-visible {
     border-color: rgb(var(--ei-gold-rgb) / 0.6) !important;
 }
 
+/* --------------------- Panneau du plugin Jellyfin Enhanced : violet et contours blancs --------------------- */
+/* Le plugin écrit ses couleurs dans les éléments eux-mêmes, d'où les !important */
+#jePanelTitle {
+    background-image: linear-gradient(90deg, var(--ei-red-hover), var(--ei-gold)) !important;
+}
+
+#jellyfin-enhanced-panel .tab-button.active::before {
+    background: var(--ei-gold) !important;
+}
+
+#jellyfin-enhanced-panel h3 {
+    color: var(--ei-gold) !important;
+}
+
+#jellyfin-enhanced-panel :focus-visible,
+#getAvatarModal :focus-visible {
+    outline: 2px solid var(--ei-gold) !important;
+    outline-offset: -2px;
+}
+
+#jellyfin-enhanced-panel button:hover,
+#getAvatarModal .category-link:hover {
+    box-shadow: inset 0 0 0 1px var(--ei-gold);
+}
+
+/* Ses boutons sous « Également disponible sur » ne réagissaient pas à la souris */
+.elsewhere-search-button:hover,
+.elsewhere-settings-button:hover {
+    box-shadow: inset 0 0 0 2px var(--ei-gold);
+}
+
 /* --------------------- Plugin Media Bar : Infos en rouge, cœur en teinte claire --------------------- */
 /* Sans cette règle, le navigateur dessine son anneau blanc */
 .button-container .play-button:focus-visible,
