@@ -608,6 +608,30 @@ select.btnWhisperSubsTranslate:focus-visible {
     background-image: linear-gradient(135deg, transparent 50%, var(--ei-gold) 50% calc(50% + 2px), transparent 0), linear-gradient(315deg, transparent 50%, var(--ei-gold) 50% calc(50% + 2px), transparent 0);
 }
 
+/* --------------------- Lueur dorée des autres boutons, comme Lecture (survol puis clavier) --------------------- */
+.raised.emby-button:not(.button-submit):hover,
+.skip-button:hover,
+.detailButton:not(.btnPlay):hover {
+    box-shadow: inset 0 0 0 2px var(--ei-gold), inset 0 0 14px rgb(var(--ei-gold-rgb) / 0.65);
+}
+
+.button-container .detail-button:hover,
+.button-container .favorite-button:hover {
+    box-shadow: inset 0 0 0 2px var(--ei-gold), inset 0 0 14px rgb(var(--ei-gold-rgb) / 0.65) !important;
+}
+
+/* Au Tab, le contour fait déjà le trait : il ne reste que la lueur */
+.raised.emby-button:not(.button-submit):focus-visible,
+.skip-button:focus-visible,
+.detailButton:not(.btnPlay):focus-visible {
+    box-shadow: inset 0 0 14px rgb(var(--ei-gold-rgb) / 0.65);
+}
+
+.button-container .detail-button:focus-visible,
+.button-container .favorite-button:focus-visible {
+    box-shadow: inset 0 0 14px rgb(var(--ei-gold-rgb) / 0.65) !important;
+}
+
 /* --------------------- Affiches : liseré or vif, comme au survol --------------------- */
 .card.card:has(:focus-visible) .cardBox:not(.visualCardBox) .cardScalable::after {
     --ei-frame: var(--ei-gold);

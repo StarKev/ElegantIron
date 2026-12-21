@@ -401,6 +401,12 @@ button.MuiButton-textInherit:focus-visible {
     outline-offset: 2px;
 }
 
+/* Flèches, pause, son, réglages : le plugin les entoure de blanc */
+#slides-container :focus-visible,
+.ss-settings :focus-visible {
+    outline: 2px solid var(--ei-gold) !important;
+}
+
 :where(#slides-container .detailButton).detail-button:focus-visible {
     background: var(--ei-red);
     color: #fff;
