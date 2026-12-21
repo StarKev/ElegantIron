@@ -345,11 +345,9 @@ select.btnWhisperSubsTranslate option {
     }
 }
 
-/* --------------------- Titres sous les affiches en Orbitron --------------------- */
-.portraitCard .cardText-first,
-.overflowPortraitCard .cardText-first,
-.portraitCard .cardText-first a,
-.overflowPortraitCard .cardText-first a {
+/* --------------------- Titres sous les cartes en Orbitron (affiches, vignettes, acteurs, bibliothèques) --------------------- */
+.card .cardText-first,
+.card .cardText-first a {
     font-family: var(--ei-tech);
     font-weight: 500;
     font-size: 0.8rem;
