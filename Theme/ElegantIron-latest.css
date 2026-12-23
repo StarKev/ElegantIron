@@ -515,6 +515,12 @@ input[type="file"]:focus-visible {
     box-shadow: 0 0 12px rgb(var(--ei-gold-rgb) / 0.8) !important;
 }
 
+/* --------------------- Pochette cliquable (page « lecture en cours ») : aucun repère au Tab --------------------- */
+button.cardImageContainer:focus-visible {
+    outline: 2px solid var(--ei-gold) !important;
+    outline-offset: -2px;
+}
+
 /* --------------------- Plugin Media Bar : Infos en rouge, cœur en teinte claire --------------------- */
 /* Sans cette règle, le navigateur dessine son anneau blanc */
 .button-container .play-button:focus-visible,
